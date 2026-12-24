@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/section";
@@ -12,7 +12,7 @@ import { brandImages, getAvatarImage } from "@/lib/images";
 export const metadata: Metadata = createPageMetadata({
   title: "Leadership Team",
   description:
-    "Meet the leadership team guiding Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) across product, engineering and client success.",
+    "Meet the leadership team guiding MBD Solutions across product, engineering and client success.",
   path: "/leadership",
 });
 

@@ -11,6 +11,8 @@ export default function AdminProjectsPage() {
         { name: "title", label: "Title" },
         { name: "slug", label: "Slug" },
         { name: "clientName", label: "Client Name" },
+        { name: "category", label: "Category", type: "select", options: ["Web Development", "Applications", "E-commerce", "Partner Companies"] },
+        { name: "relationshipLabel", label: "Relationship Label", type: "select", options: ["Project", "Partner Company", "Collaboration", "Internship"] },
         { name: "overview", label: "Overview", type: "textarea" },
         { name: "problem", label: "Problem", type: "textarea" },
         { name: "solution", label: "Solution", type: "textarea" },

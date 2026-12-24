@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 
 import { PageHero } from "@/components/ui/section";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = createPageMetadata({
 
   description:
 
-    "DoctorCare Pro, FitZone Gym, FoodHub Restaurant, HMS, School ERP, HRMS, CRM and custom enterprise software by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "DoctorCare Pro, FitZone Gym, FoodHub Restaurant, HMS, School ERP, HRMS, CRM and custom enterprise software by MBD Solutions.",
 
   path: "/products",
 

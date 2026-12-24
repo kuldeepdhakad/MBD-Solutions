@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="50%" stop-color="#064E3B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accent-ocean" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" rx="16" fill="url(#bg-ocean)"/>
+
+  <!-- Waves pattern -->
+  <path d="M0 350 Q 200 320 400 350 T 800 350 V 500 H 0 Z" fill="#0D9488" fill-opacity="0.2"/>
+  <path d="M0 380 Q 200 350 400 380 T 800 380 V 500 H 0 Z" fill="#14B8A6" fill-opacity="0.15"/>
+
+  <!-- Browser Window Mockup -->
+  <rect x="60" y="50" width="680" height="400" rx="12" fill="#0F172A" stroke="#0D9488" stroke-width="2"/>
+  <rect x="60" y="50" width="680" height="40" rx="12" fill="#134E4A"/>
+
+  <!-- Window Controls -->
+  <circle cx="90" cy="70" r="6" fill="#EF4444"/>
+  <circle cx="110" cy="70" r="6" fill="#F59E0B"/>
+  <circle cx="130" cy="70" r="6" fill="#10B981"/>
+
+  <!-- URL Bar -->
+  <rect x="160" y="60" width="480" height="20" rx="6" fill="#0F172A"/>
+  <text x="400" y="74" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">https://www.oceanplastic.online/</text>
+
+  <!-- Logo & Header -->
+  <g transform="translate(100, 115)">
+    <rect width="64" height="64" rx="16" fill="url(#accent-ocean)"/>
+    <text x="32" y="44" font-size="32" text-anchor="middle">🌊</text>
+  </g>
+
+  <text x="184" y="145" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">Ocean Plastic</text>
+  <text x="184" y="170" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Sustainability &amp; Eco-Friendly Recycling Platform</text>
+
+  <!-- Divider -->
+  <line x1="100" y1="200" x2="700" y2="200" stroke="#134E4A" stroke-width="1"/>
+
+  <!-- Showcase Cards -->
+  <g transform="translate(100, 220)">
+    <rect width="180" height="190" rx="10" fill="#134E4A" stroke="#0D9488"/>
+    <text x="20" y="35" font-size="28">♻️</text>
+    <text x="20" y="75" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Plastic Recycling</text>
+    <text x="20" y="100" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Collecting and repurposing ocean plastic waste into usable green products.</text>
+    <rect x="20" y="145" width="140" height="26" rx="6" fill="#0D9488"/>
+    <text x="90" y="162" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Learn More</text>
+  </g>
+
+  <g transform="translate(300, 220)">
+    <rect width="180" height="190" rx="10" fill="#134E4A" stroke="#0D9488"/>
+    <text x="20" y="35" font-size="28">🌍</text>
+    <text x="20" y="75" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Ocean Impact</text>
+    <text x="20" y="100" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Tracking environmental impact metrics and marine ecosystem cleanup efforts.</text>
+    <rect x="20" y="145" width="140" height="26" rx="6" fill="#0D9488"/>
+    <text x="90" y="162" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Learn More</text>
+  </g>
+
+  <g transform="translate(500, 220)">
+    <rect width="180" height="190" rx="10" fill="#134E4A" stroke="#0D9488"/>
+    <text x="20" y="35" font-size="28">🌱</text>
+    <text x="20" y="75" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Eco Products</text>
+    <text x="20" y="100" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Catalog of sustainable, 100% recycled eco-friendly products.</text>
+    <rect x="20" y="145" width="140" height="26" rx="6" fill="#0D9488"/>
+    <text x="90" y="162" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Learn More</text>
+  </g>
+</svg>

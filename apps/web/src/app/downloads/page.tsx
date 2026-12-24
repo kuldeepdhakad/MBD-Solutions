@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Downloads",
   description:
-    "Postman collections and integration assets from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Postman collections and integration assets from MBD Solutions.",
   path: "/downloads",
 });
 

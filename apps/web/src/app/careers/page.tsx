@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/section";
@@ -10,7 +10,7 @@ import { getList } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Careers",
   description:
-    "Join Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) and build production software that helps real businesses grow.",
+    "Join MBD Solutions and build production software that helps real businesses grow.",
   path: "/careers",
 });
 

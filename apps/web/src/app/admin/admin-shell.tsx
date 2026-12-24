@@ -38,6 +38,7 @@ const links = [
   { href: "/admin/homepage", label: "Homepage", icon: Home },
   { href: "/admin/services", label: "Services", icon: Wrench },
   { href: "/admin/products", label: "Products", icon: Package },
+  { href: "/admin/custom-projects", label: "Custom Projects", icon: FolderKanban },
   { href: "/admin/projects", label: "Portfolio", icon: FolderKanban },
   { href: "/admin/blogs", label: "Blogs", icon: FileText },
   { href: "/admin/categories", label: "Categories", icon: FileText },

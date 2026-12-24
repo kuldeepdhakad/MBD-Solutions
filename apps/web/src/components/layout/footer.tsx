@@ -67,13 +67,13 @@ export function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden border-t border-border bg-primary text-primary-foreground"
+      className="relative overflow-hidden border-t border-border bg-primary dark:bg-surface text-primary-foreground"
       role="contentinfo"
       aria-label={`${siteConfig.legalName} footer`}
     >
       <div className="pointer-events-none absolute -right-32 top-0 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
       <div className="relative mx-auto max-w-container px-5 py-16 md:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <Logo variant="footer" size="lg" showText />
             <p className="mt-3 text-sm text-primary-foreground/60">{siteConfig.legalName}</p>

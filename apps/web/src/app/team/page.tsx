@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,7 +10,7 @@ import { getAvatarImage } from "@/lib/images";
 export const metadata: Metadata = createPageMetadata({
   title: "Our Team",
   description:
-    "Meet the team behind Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) delivering web, mobile, AI and cloud solutions.",
+    "Meet the team behind MBD Solutions delivering web, mobile, AI and cloud solutions.",
   path: "/team",
 });
 

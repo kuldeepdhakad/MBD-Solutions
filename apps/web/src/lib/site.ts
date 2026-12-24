@@ -8,15 +8,14 @@ export const siteConfig = {
   /** Primary brand */
   brand: "Mon Bai Dhakad Solutions",
   /** Legal organization name (JSON-LD Organization.name) */
-  legalName: "Mon Bai Dhakad Solutions Pvt. Ltd.",
+  legalName: "Mon Bai Dhakad Solutions",
   /** Primary document title & Open Graph site name */
-  title: "Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions)",
+  title: "MBD Solutions — Software for India",
   description:
-    "Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) is an Indian software company providing Web Development, Mobile App Development, Artificial Intelligence, Blockchain, Cloud Computing, UI/UX Design, Digital Transformation and Enterprise Software Solutions.",
+    "MBD Solutions (Mon Bai Dhakad Solutions) builds websites, mobile apps, ERP systems, AI solutions and digital marketing tools for businesses across India.",
   keywords: [
     "Mon Bai Dhakad",
     "Mon Bai Dhakad Solutions",
-    "Mon Bai Dhakad Solutions Pvt Ltd",
     "MBD",
     "MBD Solutions",
     "Software Company India",

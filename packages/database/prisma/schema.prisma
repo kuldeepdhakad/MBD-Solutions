@@ -64,6 +64,7 @@ model User {
   auditLogs    AuditLog[]
   invoices     Invoice[]
   clientProjects ClientProject[]
+  customProjectRequests CustomProjectRequest[]
 
   @@index([email])
   @@index([roleId])
@@ -166,6 +167,8 @@ model Project {
   liveDemoUrl  String?
   githubUrl    String?
   coverImage   String?
+  category     String?
+  relationshipLabel String?
   industryId   String?
   industry     Industry?      @relation(fields: [industryId], references: [id])
   isFeatured   Boolean        @default(false)
@@ -575,4 +578,344 @@ model Statistic {
   icon      String?
   sortOrder Int      @default(0)
   createdAt DateTime @default(now())
+}
+
+model GymTrainer {
+  id        String      @id @default(cuid())
+  name      String
+  role      String
+  phone     String?
+  avatar    String?     @default("🏋️")
+  exp       String?
+  cert      String?
+  members   GymMember[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model GymMember {
+  id         String          @id @default(cuid())
+  code       String          @unique
+  name       String
+  phone      String
+  email      String?
+  plan       String
+  startDate  DateTime
+  expiryDate DateTime
+  feeStatus  String          @default("Paid")
+  goal       String?
+  trainerId  String?
+  trainer    GymTrainer?     @relation(fields: [trainerId], references: [id])
+  payments   GymPayment[]
+  attendance GymAttendance[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([code])
+  @@index([phone])
+}
+
+model GymPayment {
+  id             String    @id @default(cuid())
+  receiptNo      String    @unique
+  memberId       String
+  member         GymMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  memberName     String
+  amount         Float
+  type           String
+  mode           String
+  transactionRef String?   @unique
+  date           DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+
+  @@index([transactionRef])
+}
+
+model GymAttendance {
+  id         String    @id @default(cuid())
+  memberId   String
+  member     GymMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  memberName String
+  date       DateTime  @default(now())
+  checkIn    String
+  checkOut   String?   @default("Active")
+  duration   Int?      @default(0)
+  status     String    @default("Checked In")
+  createdAt  DateTime  @default(now())
+}
+
+enum CustomProjectStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  QUOTATION_SENT
+  AWAITING_PAYMENT
+  PAYMENT_RECEIVED
+  DEVELOPMENT_STARTED
+  IN_PROGRESS
+  TESTING
+  CLIENT_REVIEW
+  REVISION_REQUIRED
+  COMPLETED
+  DELIVERED
+}
+
+model ProjectModule {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // Authentication, Business, Payment, Communication, Advanced
+  description String
+  icon        String?
+  price       Float    // Configurable price in INR
+  estDays     Int      @default(3)
+  isPopular   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CustomProjectType {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  basePrice   Float
+  baseDays    Int
+  icon        String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model CustomProjectRequest {
+  id                 String                     @id @default(cuid())
+  projectCode        String                     @unique
+  projectType        String
+  title              String
+  userId             String?
+  user               User?                      @relation(fields: [userId], references: [id])
+  clientName         String
+  clientEmail        String
+  clientPhone        String
+  companyName        String?
+  selectedModules    Json
+  customRequirements String?
+  referenceUrls      String?
+  attachments        Json?
+  estimatedPrice     Float
+  quotedPrice        Float?
+  advancePaid        Float                      @default(0)
+  estimatedDays      Int                        @default(14)
+  status             CustomProjectStatus        @default(SUBMITTED)
+  assignedDev        String?
+  adminNotes         String?
+  milestones         CustomProjectMilestone[]
+  deliverables       CustomProjectDeliverable[]
+  messages           CustomProjectMessage[]
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+
+  @@index([projectCode])
+  @@index([status])
+  @@index([clientEmail])
+}
+
+model CustomProjectMilestone {
+  id          String               @id @default(cuid())
+  projectId   String
+  project     CustomProjectRequest @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  dueDate     DateTime?
+  status      String               @default("PENDING")
+  sortOrder   Int                  @default(0)
+  createdAt   DateTime             @default(now())
+}
+
+model CustomProjectDeliverable {
+  id          String               @id @default(cuid())
+  projectId   String
+  project     CustomProjectRequest @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  fileUrl     String
+  fileType    String?
+  notes       String?
+  createdAt   DateTime             @default(now())
+}
+
+model CustomProjectMessage {
+  id          String               @id @default(cuid())
+  projectId   String
+  project     CustomProjectRequest @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  senderName  String
+  senderRole  String
+  message     String
+  createdAt   DateTime             @default(now())
+}
+
+model HealthcareClinic {
+  id           String                  @id @default(cuid())
+  clinicName   String
+  ownerName    String
+  email        String                  @unique
+  phone        String
+  address      String?
+  city         String?
+  doctors      HealthcareDoctor[]
+  patients     HealthcarePatient[]
+  appointments HealthcareAppointment[]
+  prescriptions HealthcarePrescription[]
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+}
+
+model HealthcareDoctor {
+  id             String                  @id @default(cuid())
+  clinicId       String
+  clinic         HealthcareClinic        @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name           String
+  specialization String
+  phone          String?
+  email          String?
+  availability   String                  @default("Mon-Sat 10:00 AM - 05:00 PM")
+  appointments   HealthcareAppointment[]
+  prescriptions  HealthcarePrescription[]
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+}
+
+model HealthcarePatient {
+  id             String                  @id @default(cuid())
+  clinicId       String
+  clinic         HealthcareClinic        @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  patientCode    String                  @unique
+  name           String
+  age            Int
+  gender         String
+  phone          String
+  email          String?
+  address        String?
+  medicalHistory String?
+  appointments   HealthcareAppointment[]
+  prescriptions  HealthcarePrescription[]
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+
+  @@index([clinicId])
+  @@index([patientCode])
+}
+
+model HealthcareAppointment {
+  id          String            @id @default(cuid())
+  clinicId    String
+  clinic      HealthcareClinic  @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  doctorId    String
+  doctor      HealthcareDoctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patientId   String
+  patient     HealthcarePatient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  date        DateTime
+  timeSlot    String
+  symptoms    String?
+  status      String            @default("CONFIRMED")
+  fee         Float             @default(500)
+  createdAt   DateTime          @default(now())
+
+  @@index([clinicId])
+}
+
+model HealthcarePrescription {
+  id          String            @id @default(cuid())
+  clinicId    String
+  clinic      HealthcareClinic  @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  doctorId    String
+  doctor      HealthcareDoctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patientId   String
+  patient     HealthcarePatient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  diagnosis   String
+  medicines   Json
+  notes       String?
+  createdAt   DateTime          @default(now())
+
+  @@index([clinicId])
+}
+
+model RestaurantProfile {
+  id          String             @id @default(cuid())
+  name        String
+  ownerName   String
+  email       String             @unique
+  phone       String
+  address     String?
+  city        String?
+  categories  RestaurantCategory[]
+  items       RestaurantMenuItem[]
+  orders      RestaurantOrder[]
+  tables      RestaurantTable[]
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+}
+
+model RestaurantCategory {
+  id           String             @id @default(cuid())
+  restaurantId String
+  restaurant   RestaurantProfile  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  sortOrder    Int                @default(0)
+  items        RestaurantMenuItem[]
+  createdAt    DateTime           @default(now())
+}
+
+model RestaurantMenuItem {
+  id           String             @id @default(cuid())
+  restaurantId String
+  restaurant   RestaurantProfile  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  categoryId   String?
+  category     RestaurantCategory? @relation(fields: [categoryId], references: [id])
+  name         String
+  description  String?
+  price        Float
+  isVeg        Boolean            @default(true)
+  isAvailable  Boolean            @default(true)
+  image        String?
+  createdAt    DateTime           @default(now())
+
+  @@index([restaurantId])
+}
+
+model RestaurantTable {
+  id           String             @id @default(cuid())
+  restaurantId String
+  restaurant   RestaurantProfile  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  tableNumber  String
+  capacity     Int                @default(4)
+  status       String             @default("AVAILABLE")
+  createdAt    DateTime           @default(now())
+}
+
+model RestaurantOrder {
+  id           String             @id @default(cuid())
+  orderNumber  String             @unique
+  restaurantId String
+  restaurant   RestaurantProfile  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  customerName String
+  customerPhone String?
+  tableNumber  String?
+  items        Json
+  totalAmount  Float
+  status       String             @default("RECEIVED")
+  paymentMode  String             @default("Cash")
+  paymentStatus String            @default("PAID")
+  createdAt    DateTime           @default(now())
+
+  @@index([restaurantId])
+}
+
+model PaymentWebhookEvent {
+  id        String   @id @default(cuid())
+  eventId   String   @unique
+  eventType String
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  @@index([eventId])
 }

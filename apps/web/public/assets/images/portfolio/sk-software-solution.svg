@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-sk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="accent-sk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="badge-sk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" rx="16" fill="url(#bg-sk)"/>
+
+  <!-- Subtle Grid lines -->
+  <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800" stroke="#334155" stroke-opacity="0.3" stroke-width="1"/>
+  <path d="M200 0 V500 M400 0 V500 M600 0 V500" stroke="#334155" stroke-opacity="0.3" stroke-width="1"/>
+
+  <!-- Browser Window Mockup -->
+  <rect x="60" y="50" width="680" height="400" rx="12" fill="#0B1329" stroke="#334155" stroke-width="2"/>
+  <rect x="60" y="50" width="680" height="40" rx="12" fill="#1E293B"/>
+
+  <!-- Window Controls -->
+  <circle cx="90" cy="70" r="6" fill="#EF4444"/>
+  <circle cx="110" cy="70" r="6" fill="#F59E0B"/>
+  <circle cx="130" cy="70" r="6" fill="#10B981"/>
+
+  <!-- URL Bar -->
+  <rect x="160" y="60" width="480" height="20" rx="6" fill="#0F172A"/>
+  <text x="400" y="74" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">https://www.sksoftwaresolution.com/</text>
+
+  <!-- Partner Badge Header -->
+  <rect x="520" y="110" width="180" height="32" rx="16" fill="url(#badge-sk)"/>
+  <text x="610" y="131" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">⚡ OFFICIAL PARTNER</text>
+
+  <!-- Logo Mark -->
+  <g transform="translate(100, 120)">
+    <rect width="70" height="70" rx="18" fill="url(#accent-sk)"/>
+    <path d="M20 50 L35 20 L50 50 M25 40 H45" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="190" y="155" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5">SK SOFTWARE SOLUTION</text>
+  <text x="190" y="180" fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Strategic Technology &amp; Enterprise Partner</text>
+
+  <!-- Divider -->
+  <line x1="100" y1="210" x2="700" y2="210" stroke="#334155" stroke-width="1"/>
+
+  <!-- Content Boxes / Features -->
+  <g transform="translate(100, 230)">
+    <rect width="180" height="180" rx="10" fill="#1E293B" stroke="#334155"/>
+    <circle cx="40" cy="40" r="16" fill="#3B82F6" fill-opacity="0.2"/>
+    <path d="M34 40 L38 44 L46 36" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <text x="20" y="85" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Custom Software</text>
+    <text x="20" y="110" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Enterprise-grade platforms and modern web systems.</text>
+  </g>
+
+  <g transform="translate(300, 230)">
+    <rect width="180" height="180" rx="10" fill="#1E293B" stroke="#334155"/>
+    <circle cx="40" cy="40" r="16" fill="#06B6D4" fill-opacity="0.2"/>
+    <path d="M32 44 L40 32 L48 44" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <text x="20" y="85" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Cloud &amp; IT Services</text>
+    <text x="20" y="110" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Robust cloud engineering and IT consulting services.</text>
+  </g>
+
+  <g transform="translate(500, 230)">
+    <rect width="180" height="180" rx="10" fill="#1E293B" stroke="#334155"/>
+    <circle cx="40" cy="40" r="16" fill="#10B981" fill-opacity="0.2"/>
+    <circle cx="40" cy="40" r="8" fill="#34D399"/>
+    <text x="20" y="85" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Collaborative Tech</text>
+    <text x="20" y="110" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Strategic partnership with MBD Solutions.</text>
+  </g>
+</svg>

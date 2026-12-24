@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/section";
@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = createPageMetadata({
   title: "Documentation",
   description:
-    "Developer documentation for products and APIs from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Developer documentation for products and APIs from MBD Solutions.",
   path: "/docs",
 });
 

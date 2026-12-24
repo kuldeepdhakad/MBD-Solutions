@@ -18,14 +18,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${job.title} — Careers`,
       description:
         job.description ||
-        `Apply for ${job.title} at Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).`,
+        `Apply for ${job.title} at MBD Solutions.`,
       path: `/careers/${slug}`,
     });
   } catch {
     return createPageMetadata({
       title: "Job Opening",
       description:
-        "Careers at Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+        "Careers at MBD Solutions.",
       path: `/careers/${slug}`,
       noIndex: true,
     });

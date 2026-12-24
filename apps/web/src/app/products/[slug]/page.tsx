@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description =
       product.metaDesc ||
       product.tagline ||
-      `${product.name} by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).`;
+      `${product.name} by MBD Solutions.`;
     return createPageMetadata({
       title,
       description,
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createPageMetadata({
       title: "Product",
       description:
-        "Software products by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+        "Software products by MBD Solutions.",
       path: `/products/${slug}`,
       noIndex: true,
     });

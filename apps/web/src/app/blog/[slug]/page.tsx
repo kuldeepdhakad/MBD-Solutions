@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description =
       blog.metaDesc ||
       blog.excerpt ||
-      `${blog.title} — insights from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).`;
+      `${blog.title} — insights from MBD Solutions.`;
     return createPageMetadata({
       title,
       description,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createPageMetadata({
       title: "Blog",
       description:
-        "Insights from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+        "Insights from MBD Solutions.",
       path: `/blog/${slug}`,
       noIndex: true,
     });

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/section";
@@ -9,7 +9,7 @@ import { siteConfig, whatsappLink } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Support",
   description:
-    "24x7 support from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) via WhatsApp, phone and email.",
+    "24x7 support from MBD Solutions via WhatsApp, phone and email.",
   path: "/support",
 });
 

@@ -30,7 +30,7 @@ export function ProductsShowcase({ products }: { products: Product[] }) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary via-primary to-secondary p-8 text-primary-foreground shadow-elevated md:p-10"
+          className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary via-primary to-secondary dark:from-surface dark:via-surface dark:to-panel p-8 text-primary-foreground shadow-elevated md:p-10"
         >
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-white/5 blur-2xl" />

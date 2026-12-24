@@ -1,0 +1,18 @@
+<project version="4">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="temurin-21" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+  <component name="StoredSessionsInfoStore">
+    <option name="sessions">
+      <list>
+        <SessionInfoState>
+          <option name="id" value="20260616-143922-9eddf9a8-4313-47dc-8952-36ec104eecf7" />
+          <option name="lastUpdateTimestamp" value="1781600962351" />
+          <option name="responseMode" value="Agent" />
+          <option name="title" value="New Agent Session" />
+          <option name="user" value="kuldeepdhakad153@gmail.com" />
+        </SessionInfoState>
+      </list>
+    </option>
+  </component>
+</project>

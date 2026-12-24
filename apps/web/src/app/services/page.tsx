@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Services",
   description:
-    "Web Development, Mobile App Development, AI, Blockchain, Cloud Computing, UI/UX Design and IT Consulting by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Web Development, Mobile App Development, AI, Blockchain, Cloud Computing, UI/UX Design and IT Consulting by MBD Solutions.",
   path: "/services",
 });
 

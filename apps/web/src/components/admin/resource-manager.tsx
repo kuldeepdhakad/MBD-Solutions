@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Textarea } from "@/components/ui/input";
@@ -48,18 +48,18 @@ export function ResourceManager({
     }
   };
 
-  const load = async () => {
+  const load = useCallback(async () => {
     try {
       const data = await authedFetch(`/${resource}?${query}&limit=100`);
       setItems(data.data || data || []);
     } catch (e: any) {
       setError(e.message);
     }
-  };
+  }, [resource, query]);
 
   useEffect(() => {
     load();
-  }, [resource]);
+  }, [load]);
 
   const reset = () => {
     setForm({});

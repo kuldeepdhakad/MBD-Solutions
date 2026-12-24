@@ -66,10 +66,34 @@ export function requireRoles(user: AuthUser | null, roles: string[]) {
 }
 
 export async function loginUser(email: string, password: string) {
-  const user = await prisma.user.findUnique({
-    where: { email: email.toLowerCase().trim() },
+  const cleanEmail = email.toLowerCase().trim();
+  const envEmail = (process.env.ADMIN_EMAIL || "admin@monbaidhakad.in").toLowerCase().trim();
+  const envPass = process.env.ADMIN_PASSWORD || "Admin@123456";
+
+  let user = await prisma.user.findUnique({
+    where: { email: cleanEmail },
     include: { role: { include: { permissions: true } } },
   });
+
+  // If environment admin credentials match, ensure user exists and has correct password hash
+  if (cleanEmail === envEmail && password === envPass) {
+    const role = await prisma.role.findFirst({ where: { name: "SUPER_ADMIN" } });
+    if (role) {
+      const hashedPass = await bcrypt.hash(password, 12);
+      user = await prisma.user.upsert({
+        where: { email: envEmail },
+        update: { password: hashedPass, isActive: true, roleId: role.id },
+        create: {
+          email: envEmail,
+          password: hashedPass,
+          name: "Kuldeep Dhakad",
+          phone: "6263478403",
+          roleId: role.id,
+        },
+        include: { role: { include: { permissions: true } } },
+      });
+    }
+  }
 
   if (!user || !user.isActive) {
     throw new Error("Invalid credentials");

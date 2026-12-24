@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: project.title,
       description:
         project.overview ||
-        `${project.title} — portfolio project by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).`,
+        `${project.title} — portfolio project by MBD Solutions.`,
       path: `/portfolio/${slug}`,
       image: project.coverImage || project.image,
     });
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createPageMetadata({
       title: "Project",
       description:
-        "Portfolio projects by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+        "Portfolio projects by MBD Solutions.",
       path: `/portfolio/${slug}`,
       noIndex: true,
     });

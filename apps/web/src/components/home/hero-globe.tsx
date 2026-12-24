@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 const HeroGlobe = dynamic(
   () => import("@/components/home/globe").then((m) => m.HeroGlobe),
@@ -13,5 +15,9 @@ const HeroGlobe = dynamic(
 );
 
 export function HeroGlobeClient() {
-  return <HeroGlobe />;
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // Pass theme only after mount to avoid SSR mismatch
+  return <HeroGlobe theme={mounted ? resolvedTheme : "light"} />;
 }

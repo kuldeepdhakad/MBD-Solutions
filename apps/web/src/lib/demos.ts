@@ -29,6 +29,12 @@ const SERVICE_DEMO_SLUGS: Record<string, string> = {
 };
 
 const PROJECT_DEMO_SLUGS: Record<string, string> = {
+  "sk-software-solution": "https://www.sksoftwaresolution.com/",
+  eazyhands: "https://www.eazyhands.com/",
+  ismart9ja: "https://www.ismart9ja.com/",
+  "ocean-plastic": "https://www.oceanplastic.online/",
+  "organic-chakki": "https://organicchakki.in/",
+  xtrade: "https://xtrade-pi.vercel.app/",
   "doctorcare-pro-platform": "doctor-care-pro",
   "fitzone-gym-management": "fitzone-gym",
   "foodhub-restaurant-platform": "foodhub-restaurant",
@@ -50,6 +56,9 @@ export function getProductDemoUrl(slug: string): string | null {
 export function getProjectDemoUrl(slug: string): string | null {
   const demoSlug = PROJECT_DEMO_SLUGS[slug];
   if (!demoSlug) return null;
+  if (demoSlug.startsWith("http://") || demoSlug.startsWith("https://")) {
+    return demoSlug;
+  }
   return `/demos/${demoSlug}/index.html`;
 }
 

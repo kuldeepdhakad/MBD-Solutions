@@ -93,10 +93,14 @@ async function main() {
   if (adminEmail && adminPassword) {
     const password = await bcrypt.hash(adminPassword, 12);
     admin = await prisma.user.upsert({
-      where: { email: adminEmail },
-      update: {},
+      where: { email: adminEmail.toLowerCase().trim() },
+      update: {
+        password,
+        isActive: true,
+        roleId: superAdminRole.id,
+      },
       create: {
-        email: adminEmail,
+        email: adminEmail.toLowerCase().trim(),
         password,
         name: "Kuldeep Dhakad",
         phone: "6263478403",
@@ -707,6 +711,138 @@ async function main() {
 
   const projects = [
     {
+      title: "SK Software Solution",
+      slug: "sk-software-solution",
+      clientName: "Partner Company",
+      overview: "Leading IT services & software development partner collaborating with MBD Solutions to build robust technology solutions.",
+      problem: "Growing businesses require end-to-end technology infrastructure, specialized full-stack engineering, and ongoing maintenance capabilities.",
+      solution: "SK Software Solution partnered with MBD Solutions to co-deliver comprehensive software solutions, cloud architecture, and technical consultation.",
+      features: ["Software Engineering", "Full-Stack Web Development", "Cloud Architecture", "Enterprise Solutions", "IT Consulting"],
+      gallery: [],
+      screenshots: [],
+      techStack: ["React", "Node.js", "TypeScript", "Cloud", "Enterprise Systems"],
+      timeline: "Strategic Partner",
+      results: ["Strategic Technology Partnership", "Joint Product Delivery", "Expanded Solution Offerings"],
+      clientReview: "SK Software Solution is a valued technology partner collaborating with MBD Solutions to build modern software solutions.",
+      liveDemoUrl: "https://www.sksoftwaresolution.com/",
+      coverImage: "/assets/images/portfolio/sk-software-solution.svg",
+      category: "Partner Companies",
+      relationshipLabel: "Partner Company",
+      industryId: null,
+      isFeatured: true,
+      sortOrder: 1,
+    },
+    {
+      title: "EazyHands",
+      slug: "eazyhands",
+      clientName: "EazyHands Services",
+      overview: "On-demand doorstep services and skilled labor platform offering reliable home repairs, maintenance, and technical assistance.",
+      problem: "Households and businesses face challenges finding verified, skilled, and punctual service professionals at transparent prices.",
+      solution: "EazyHands provides an instant online service booking platform connecting customers with vetted service experts, clear pricing, and automated dispatching.",
+      features: ["On-demand Service Booking", "Verified Expert Network", "Transparent Pricing", "Instant Scheduling", "Customer Support Portal"],
+      gallery: [],
+      screenshots: [],
+      techStack: ["React", "Node.js", "Web Platform", "REST API", "Tailwind CSS"],
+      timeline: "3 weeks",
+      results: ["Seamless Doorstep Booking", "Increased Customer Satisfaction", "Streamlined Service Dispatch"],
+      clientReview: "EazyHands simplifies home and office maintenance with easy online booking and trusted professionals.",
+      liveDemoUrl: "https://www.eazyhands.com/",
+      coverImage: "/assets/images/portfolio/eazyhands.svg",
+      category: "Applications",
+      relationshipLabel: "Project",
+      industryId: null,
+      isFeatured: true,
+      sortOrder: 2,
+    },
+    {
+      title: "iSmart9ja",
+      slug: "ismart9ja",
+      clientName: "iSmart9ja Technologies",
+      overview: "Smart digital solution platform delivering innovative tech integration, web portal services, automated utilities, and digital platform tools.",
+      problem: "Users needed a central, easy-to-use digital portal for accessing integrated online services, digital assets, and automated tech utilities.",
+      solution: "iSmart9ja delivers a high-speed web application with intuitive navigation, automated transaction processing, and responsive mobile layout.",
+      features: ["Smart Tech Utilities", "Integrated Digital Portal", "Automated Workflows", "Secure User Accounts", "Responsive Web App"],
+      gallery: [],
+      screenshots: [],
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "REST API", "Node.js"],
+      timeline: "4 weeks",
+      results: ["Faster Digital Service Access", "Enhanced User Engagement", "High Uptime Platform"],
+      clientReview: "iSmart9ja offers a fast, reliable digital platform empowering users with smart web tools.",
+      liveDemoUrl: "https://www.ismart9ja.com/",
+      coverImage: "/assets/images/portfolio/ismart9ja.svg",
+      category: "Web Development",
+      relationshipLabel: "Project",
+      industryId: null,
+      isFeatured: true,
+      sortOrder: 3,
+    },
+    {
+      title: "Ocean Plastic",
+      slug: "ocean-plastic",
+      clientName: "Ocean Plastic Recycling Initiative",
+      overview: "Sustainability and eco-friendly platform dedicated to ocean plastic recycling awareness, environmental impact tracking, and green product showcase.",
+      problem: "Environmental organizations needed a compelling digital presence to raise awareness on ocean waste, showcase recycled product innovations, and drive eco-contributions.",
+      solution: "Ocean Plastic created an interactive, visual web platform highlighting ocean cleanup initiatives, recycled product catalogs, and sustainability resources.",
+      features: ["Impact Awareness Showcase", "Eco Product Catalog", "Sustainability Metrics", "Community Engagement", "Clean UX Design"],
+      gallery: [],
+      screenshots: [],
+      techStack: ["React", "Next.js", "Tailwind CSS", "Web Platform", "Analytics"],
+      timeline: "2 weeks",
+      results: ["Global Environmental Reach", "Increased Awareness & Support", "Modern Green Branding"],
+      clientReview: "Ocean Plastic showcases the power of technology in promoting marine conservation and sustainability.",
+      liveDemoUrl: "https://www.oceanplastic.online/",
+      coverImage: "/assets/images/portfolio/ocean-plastic.svg",
+      category: "Web Development",
+      relationshipLabel: "Project",
+      industryId: null,
+      isFeatured: true,
+      sortOrder: 4,
+    },
+    {
+      title: "Organic Chakki",
+      slug: "organic-chakki",
+      clientName: "Organic Chakki Fresh Foods",
+      overview: "D2C organic food e-commerce storefront offering 100% natural, stone-milled flours, whole grains, pulses, and health foods delivered straight to homes.",
+      problem: "Consumers seeking unadulterated, freshly ground flour lacked a trusted online source for ordering custom-milled organic grains directly from traditional chakkis.",
+      solution: "Organic Chakki provides an e-commerce platform with product catalogs, custom grain selection, secure online payments, and doorstep delivery logistics.",
+      features: ["Fresh Stone-Milled Grain Ordering", "Organic Product Catalog", "Secure Checkout & Payments", "Doorstep Delivery Tracking", "Nutritional Information"],
+      gallery: [],
+      screenshots: [],
+      techStack: ["Next.js", "Tailwind CSS", "E-commerce", "Payment Gateway Integration", "Node.js"],
+      timeline: "3 weeks",
+      results: ["Direct-to-Consumer Growth", "High Repeat Customer Rate", "Seamless Online Ordering"],
+      clientReview: "Organic Chakki connects families with healthy, freshly milled organic grains via a smooth shopping experience.",
+      liveDemoUrl: "https://organicchakki.in/",
+      coverImage: "/assets/images/portfolio/organic-chakki.svg",
+      category: "E-commerce",
+      relationshipLabel: "Project",
+      industryId: null,
+      isFeatured: true,
+      sortOrder: 5,
+    },
+    {
+      title: "XTrade",
+      slug: "xtrade",
+      clientName: "XTrade Tech",
+      overview: "Next-generation Web3 asset trading web application featuring real-time market data tracking, digital asset analytics, and interactive trading dashboard.",
+      problem: "Traders required a lightweight, ultra-responsive web trading interface to monitor live market trends, view interactive charts, and execute digital transactions.",
+      solution: "XTrade delivers a high-speed React/Next.js trading platform interface deployed on Vercel with live market widgets, wallet indicators, and responsive charts.",
+      features: ["Real-Time Market Tracking", "Web3 Asset Analytics", "Interactive Charting UI", "Portfolio Overview", "Ultra-Fast Vercel Edge Performance"],
+      gallery: [],
+      screenshots: [],
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Web3", "Vercel"],
+      timeline: "3 weeks",
+      results: ["Sub-Second Data Refresh", "Sleek Dark Theme UI", "High Performance Web Application"],
+      clientReview: "XTrade brings modern, responsive financial trading UI to traders around the world.",
+      liveDemoUrl: "https://xtrade-pi.vercel.app/",
+      coverImage: "/assets/images/portfolio/xtrade.svg",
+      category: "Applications",
+      relationshipLabel: "Project",
+      industryId: null,
+      isFeatured: true,
+      sortOrder: 6,
+    },
+    {
       title: "DoctorCare Pro Platform",
       slug: "doctorcare-pro-platform",
       clientName: "Multi-clinic Healthcare Clients",
@@ -721,9 +857,11 @@ async function main() {
       results: ["Faster appointment booking", "Reduced front-desk load", "Improved patient experience"],
       clientReview: "MBD Solutions built our clinic website and appointment system. Patients love booking online. Highly recommended! — Dr. Rajesh Sharma, Clinic Owner, Bhopal",
       liveDemoUrl: "/demos/doctor-care-pro/index.html",
+      category: "Web Development",
+      relationshipLabel: "Project",
       industryId: healthcare?.id,
       isFeatured: true,
-      sortOrder: 1,
+      sortOrder: 7,
     },
     {
       title: "FitZone Gym Management",
@@ -740,9 +878,11 @@ async function main() {
       results: ["Automated membership tracking", "Hours saved weekly on attendance", "Professional online presence"],
       clientReview: "Our gym membership system is smooth and easy to use. Attendance tracking saved us hours every week. — Amit Verma, Gym Owner, Indore",
       liveDemoUrl: "/demos/fitzone-gym/index.html",
+      category: "Applications",
+      relationshipLabel: "Project",
       industryId: fitness?.id,
       isFeatured: true,
-      sortOrder: 2,
+      sortOrder: 8,
     },
     {
       title: "FoodHub Restaurant Platform",
@@ -759,9 +899,11 @@ async function main() {
       results: ["Online orders increased by 40%", "Fewer order errors", "Better customer engagement"],
       clientReview: "Restaurant ordering system increased our online orders by 40%. Great support from Kuldeep and team. — Priya Patel, Restaurant Owner, Ujjain",
       liveDemoUrl: "/demos/foodhub-restaurant/index.html",
+      category: "E-commerce",
+      relationshipLabel: "Project",
       industryId: restaurants?.id,
       isFeatured: true,
-      sortOrder: 3,
+      sortOrder: 9,
     },
     {
       title: "Labour ERP for Contractors",
@@ -777,10 +919,12 @@ async function main() {
       timeline: "4 weeks",
       results: ["Payroll automation", "Error-free settlements", "Workforce visibility"],
       clientReview: "Labour ERP helped us manage 200+ workers effortlessly. Payroll is now automated and error-free. — Suresh Yadav, Contractor, Gwalior",
-      liveDemoUrl: null,
+      liveDemoUrl: "/demos/labour-management/index.html",
+      category: "Applications",
+      relationshipLabel: "Project",
       industryId: null,
       isFeatured: true,
-      sortOrder: 4,
+      sortOrder: 10,
     },
   ];
 
@@ -1116,11 +1260,22 @@ One restaurant client reported a 40% increase in online orders after launching t
     }
   }
 
-  const partners = ["AWS", "Google Cloud", "Vercel", "GitHub", "PostgreSQL", "Docker"];
+  const partners = [
+    { name: "SK Software Solution", website: "https://www.sksoftwaresolution.com/", logo: "/assets/images/portfolio/sk-software-solution.svg" },
+    { name: "AWS", website: null, logo: null },
+    { name: "Google Cloud", website: null, logo: null },
+    { name: "Vercel", website: null, logo: null },
+    { name: "GitHub", website: null, logo: null },
+    { name: "PostgreSQL", website: null, logo: null },
+    { name: "Docker", website: null, logo: null },
+  ];
   let pOrder = 0;
-  for (const name of partners) {
+  for (const p of partners) {
     pOrder += 1;
-    await prisma.partner.create({ data: { name, sortOrder: pOrder } });
+    const existing = await prisma.partner.findFirst({ where: { name: p.name } });
+    if (!existing) {
+      await prisma.partner.create({ data: { name: p.name, website: p.website, logo: p.logo, sortOrder: pOrder } });
+    }
   }
 
   const processSteps = [
@@ -1253,6 +1408,124 @@ One restaurant client reported a 40% increase in online orders after launching t
       update: seo,
       create: seo,
     });
+  }
+
+  // Seed Gym Trainers & Initial Members
+  const trainer1 = await prisma.gymTrainer.upsert({
+    where: { id: "TR-1" },
+    update: {},
+    create: { id: "TR-1", name: "Rahul Singh", role: "Head Strength Coach", phone: "9876543210", avatar: "🏋️", exp: "10+ yrs", cert: "ACE Certified" },
+  });
+  const trainer2 = await prisma.gymTrainer.upsert({
+    where: { id: "TR-2" },
+    update: {},
+    create: { id: "TR-2", name: "Priya Kapoor", role: "Yoga & Flexibility Expert", phone: "9812345678", avatar: "🧘", exp: "7+ yrs", cert: "Certified Yoga Master" },
+  });
+
+  const now = new Date();
+  const dMinus30 = new Date(now); dMinus30.setDate(now.getDate() - 30);
+  const dPlus30 = new Date(now); dPlus30.setDate(now.getDate() + 30);
+  const dPlus5 = new Date(now); dPlus5.setDate(now.getDate() + 5);
+
+  await prisma.gymMember.upsert({
+    where: { code: "FZ-1001" },
+    update: {},
+    create: {
+      code: "FZ-1001",
+      name: "Arjun Malhotra",
+      phone: "9876543210",
+      email: "arjun@example.com",
+      plan: "Premium",
+      startDate: dMinus30,
+      expiryDate: dPlus30,
+      feeStatus: "Paid",
+      goal: "Muscle Gain",
+      trainerId: trainer1.id,
+    },
+  });
+
+  await prisma.gymMember.upsert({
+    where: { code: "FZ-1002" },
+    update: {},
+    create: {
+      code: "FZ-1002",
+      name: "Neha Gupta",
+      phone: "9812345678",
+      email: "neha@example.com",
+      plan: "Basic",
+      startDate: dMinus30,
+      expiryDate: dPlus5,
+      feeStatus: "Paid",
+      goal: "Weight Loss",
+      trainerId: trainer2.id,
+    },
+  });
+
+  // Seed Configurable Project Types for Custom Project Builder
+  const projectTypes = [
+    { slug: "business-website", name: "Business Website", description: "Responsive marketing website for your brand", basePrice: 4999, baseDays: 5, icon: "Globe" },
+    { slug: "ecommerce-website", name: "E-commerce Website", description: "Online store with product catalog & payment gateway", basePrice: 14999, baseDays: 10, icon: "ShoppingBag" },
+    { slug: "gym-management", name: "Gym Management Software", description: "Membership, attendance & billing platform", basePrice: 7999, baseDays: 7, icon: "Dumbbell" },
+    { slug: "hospital-clinic", name: "Hospital / Clinic Management", description: "Appointments, patient records & prescription management", basePrice: 9999, baseDays: 10, icon: "HeartPulse" },
+    { slug: "restaurant-management", name: "Restaurant Management", description: "Digital menu, online ordering & table reservation", basePrice: 7999, baseDays: 7, icon: "UtensilsCrossed" },
+    { slug: "school-management", name: "School / College Management", description: "Admissions, attendance, fees & parent portal", basePrice: 14999, baseDays: 14, icon: "GraduationCap" },
+    { slug: "erp-crm", name: "ERP / CRM Platform", description: "Enterprise operations, leads & team workflows", basePrice: 19999, baseDays: 14, icon: "LayoutDashboard" },
+    { slug: "mobile-app", name: "Mobile Application", description: "Android & iOS mobile app for business growth", basePrice: 24999, baseDays: 21, icon: "Smartphone" },
+    { slug: "custom-web-app", name: "Custom Web Application", description: "Bespoke web application tailored to your business", basePrice: 14999, baseDays: 14, icon: "Code2" },
+    { slug: "saas-platform", name: "SaaS Platform", description: "Multi-tenant software product with subscription billing", basePrice: 29999, baseDays: 28, icon: "Layers" },
+    { slug: "other-custom", name: "Other Custom Project", description: "Custom solution for unique requirements", basePrice: 9999, baseDays: 7, icon: "Wrench" },
+  ];
+
+  for (let i = 0; i < projectTypes.length; i++) {
+    const pt = projectTypes[i];
+    await prisma.customProjectType.upsert({
+      where: { slug: pt.slug },
+      update: pt,
+      create: { ...pt, sortOrder: i + 1 },
+    });
+  }
+
+  // Seed Configurable Modules for Custom Project Builder
+  const projectModules = [
+    { name: "Login & Session Management", category: "Authentication", description: "Secure user login with session handling", price: 1499, estDays: 1, isPopular: true },
+    { name: "User Registration & Signup", category: "Authentication", description: "Customer registration form with email validation", price: 1499, estDays: 1 },
+    { name: "Forgot & Reset Password", category: "Authentication", description: "Self-service password recovery flow", price: 999, estDays: 1 },
+    { name: "OTP Phone Verification", category: "Authentication", description: "Mobile SMS/WhatsApp OTP verification", price: 1999, estDays: 2 },
+    { name: "Role-Based Access Control (RBAC)", category: "Authentication", description: "Admin, Manager, and Staff permission levels", price: 2999, estDays: 2, isPopular: true },
+    { name: "Admin Dashboard Authentication", category: "Authentication", description: "Dedicated admin login portal", price: 2499, estDays: 1 },
+
+    { name: "Executive Admin Dashboard", category: "Business", description: "Real-time statistics cards, charts, and metrics", price: 4999, estDays: 3, isPopular: true },
+    { name: "User & Customer Management", category: "Business", description: "Filterable user directory with profiles and search", price: 2999, estDays: 2 },
+    { name: "Employee / Staff Management", category: "Business", description: "Staff roles, shift schedules, and profiles", price: 3999, estDays: 3 },
+    { name: "Inventory & Stock Control", category: "Business", description: "Stock levels, low-stock alerts, and purchase orders", price: 4999, estDays: 3 },
+    { name: "Appointment & Booking System", category: "Business", description: "Time slot booking with calendar views", price: 3999, estDays: 3, isPopular: true },
+    { name: "Attendance Tracking System", category: "Business", description: "Check-in terminal and daily attendance logs", price: 2999, estDays: 2 },
+    { name: "Reports & Analytics Generator", category: "Business", description: "Exportable PDF/Excel business reports", price: 3999, estDays: 2 },
+
+    { name: "Payment Gateway Integration", category: "Payment", description: "Razorpay / UPI / Stripe checkout integration", price: 3999, estDays: 2, isPopular: true },
+    { name: "Subscription & Recurring Billing", category: "Payment", description: "Automated monthly/annual plan renewals", price: 4999, estDays: 3 },
+    { name: "Automated PDF Invoice Generation", category: "Payment", description: "Branded PDF invoices with auto-numbering", price: 2999, estDays: 2 },
+    { name: "Payment Receipts & History", category: "Payment", description: "Customer payment logs and printable receipts", price: 1999, estDays: 1 },
+
+    { name: "Automated Email Notifications", category: "Communication", description: "Transactional email alerts for bookings and invoices", price: 1499, estDays: 1 },
+    { name: "SMS Notification Gateway", category: "Communication", description: "Mobile SMS reminders and alerts", price: 1999, estDays: 1 },
+    { name: "WhatsApp API Integration", category: "Communication", description: "Instant WhatsApp messaging & receipt delivery", price: 2999, estDays: 2, isPopular: true },
+    { name: "Push Notifications", category: "Communication", description: "Browser & mobile push notification alerts", price: 2499, estDays: 2 },
+
+    { name: "AI Customer Support Chatbot", category: "Advanced", description: "24/7 intelligent AI chatbot for FAQs and leads", price: 7999, estDays: 4, isPopular: true },
+    { name: "REST API & Webhook Suite", category: "Advanced", description: "Documented API endpoints for external integrations", price: 3999, estDays: 2 },
+    { name: "Document Vault & File Storage", category: "Advanced", description: "Secure cloud document upload & storage", price: 2999, estDays: 2 },
+    { name: "Multi-Language Support (i18n)", category: "Advanced", description: "Hindi, English, and regional language switching", price: 3999, estDays: 2 },
+  ];
+
+  for (let i = 0; i < projectModules.length; i++) {
+    const mod = projectModules[i];
+    const existing = await prisma.projectModule.findFirst({ where: { name: mod.name } });
+    if (existing) {
+      await prisma.projectModule.update({ where: { id: existing.id }, data: { ...mod, sortOrder: i + 1 } });
+    } else {
+      await prisma.projectModule.create({ data: { ...mod, sortOrder: i + 1 } });
+    }
   }
 
   console.log("✅ Seed completed successfully");

@@ -9,7 +9,7 @@ import { getList } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Portfolio",
   description:
-    "Explore delivered projects and live demos across healthcare, fitness, restaurants and enterprise software by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Explore delivered projects and live demos across healthcare, fitness, restaurants and enterprise software by MBD Solutions.",
   path: "/portfolio",
 });
 
@@ -31,9 +31,9 @@ export default async function PortfolioPage() {
         ])}
       />
       <PageHero
-        eyebrow="Portfolio"
-        title="Selected Work"
-        description="Real projects delivered for clinics, gyms, restaurants, contractors and growing businesses."
+        eyebrow="Portfolio & Partners"
+        title="Selected Work & Partners"
+        description="Explore delivered projects, partner companies, and live web platforms across healthcare, fitness, e-commerce, sustainability, and enterprise software."
       />
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-container px-5 md:px-8">

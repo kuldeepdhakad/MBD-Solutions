@@ -32,7 +32,7 @@ export function ServicesGridPremium({ services }: { services: Service[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.08 }}
-              className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary via-primary to-secondary p-8 text-primary-foreground shadow-elevated md:p-10"
+              className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary via-primary to-secondary dark:from-surface dark:via-surface dark:to-panel p-8 text-primary-foreground shadow-elevated md:p-10"
             >
               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/20 blur-3xl" />
               <div className="relative">

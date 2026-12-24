@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,7 +11,7 @@ import { brandImages } from "@/lib/images";
 export const metadata: Metadata = createPageMetadata({
   title: "Founder",
   description:
-    "Kuldeep Dhakad, Founder and CEO of Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) - building production software for real businesses.",
+    "Kuldeep Dhakad, Founder and CEO of MBD Solutions - building production software for real businesses.",
   path: "/founder",
 });
 

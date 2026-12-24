@@ -12,13 +12,13 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
 const nav = [
-  { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
+  { href: "/services", label: "Services" },
+  { href: "/builder", label: "Build Your Project" },
   { href: "/solutions", label: "Solutions" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -50,11 +50,9 @@ function ThemeToggle() {
 
 export function Header() {
   const pathname = usePathname();
-  const { resolvedTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const isDark = mounted && resolvedTheme === "dark";
+  const [_mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
@@ -87,9 +85,9 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || isDark
+        scrolled
           ? "border-b border-border bg-surface/90 shadow-soft backdrop-blur-xl"
-          : "border-b border-transparent bg-background/80 backdrop-blur-sm",
+          : "border-b border-transparent bg-background/80 dark:bg-background/90 backdrop-blur-sm",
       )}
     >
       <div className="mx-auto flex h-16 max-w-container min-w-0 items-center justify-between gap-2 px-4 sm:gap-3 sm:px-5 md:h-[72px] md:px-8">
@@ -104,7 +102,12 @@ export function Header() {
               key={item.href}
               href={item.href}
               prefetch
-              className="nav-underline rounded-lg px-2 py-2 text-sm font-medium text-muted transition duration-200 hover:text-primary lg:px-2.5 xl:px-3"
+              className={cn(
+                "nav-underline rounded-lg px-2 py-2 text-sm font-medium transition duration-200 lg:px-2.5 xl:px-3",
+                isActive(item.href)
+                  ? "text-primary"
+                  : "text-muted hover:text-primary",
+              )}
               data-active={isActive(item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
@@ -187,8 +190,8 @@ export function Header() {
                       className={cn(
                         "block rounded-xl px-4 py-3 text-sm font-medium transition",
                         isActive(item.href)
-                          ? "bg-background text-primary"
-                          : "text-muted hover:bg-background hover:text-primary",
+                          ? "bg-panel text-primary"
+                          : "text-muted hover:bg-panel hover:text-primary",
                       )}
                     >
                       {item.label}

@@ -8,7 +8,6 @@ import {
   BadgeCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { CTABand } from "@/components/shared/cta";
 import { DynamicIcon } from "@/components/shared/icon";
@@ -124,6 +123,8 @@ export default async function HomePage() {
       <JsonLd
         data={breadcrumbJsonLd([{ name: "Home", path: "/" }])}
       />
+
+      {/* Hero */}
       <section
         id="hero"
         className="relative overflow-hidden border-b border-border pt-24 pb-12 md:pt-28 md:pb-14"
@@ -190,7 +191,11 @@ export default async function HomePage() {
             <div className="relative rounded-[2rem] border border-border bg-surface/70 p-4 shadow-card backdrop-blur-sm">
               <HeroGlobeClient />
               <div className="mt-2 flex items-center justify-center gap-2 pb-1 text-xs text-muted">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
+                <span
+                  className="h-1.5 w-1.5 animate-pulse rounded-full bg-success"
+                  role="status"
+                  aria-label="Live"
+                />
                 Serving clients across India
               </div>
             </div>
@@ -202,8 +207,10 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Trusted by */}
       <TrustedBySection clients={trustedClients} />
 
+      {/* Services */}
       <Section id="services">
         <SectionHeader
           eyebrow="Services"
@@ -232,8 +239,10 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      {/* Technology stack */}
       <TechnologyStackSection technologies={data?.technologies} />
 
+      {/* Products */}
       <Section id="products" className="bg-panel">
         <SectionHeader
           eyebrow="Products"
@@ -251,15 +260,17 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      {/* Portfolio */}
       <Section id="portfolio">
         <SectionHeader
-          eyebrow="Portfolio"
-          title="Featured Projects"
-          description="Real outcomes for clinics, gyms, restaurants and contractors."
+          eyebrow="Portfolio & Partners"
+          title="Featured Projects & Partner Companies"
+          description="Real platforms, partner companies, and live websites delivered across industries."
         />
         <PortfolioShowcase projects={data?.projects || []} />
       </Section>
 
+      {/* Industries */}
       <Section className="bg-panel">
         <SectionHeader
           title="Industries We Serve"
@@ -296,27 +307,31 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      <Section>
-        <SectionHeader
-          title="Our Development Process"
-          description="A clear path from discovery to delivery."
-        />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {(data?.processSteps || []).map((step: any, index: number) => (
-            <div
-              key={step.id}
-              className="rounded-2xl border border-border bg-surface p-6 shadow-soft"
-            >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-background text-sm font-semibold text-accent">
-                {index + 1}
+      {/* Development process — only if data exists */}
+      {data?.processSteps?.length > 0 && (
+        <Section>
+          <SectionHeader
+            title="Our Development Process"
+            description="A clear path from discovery to delivery."
+          />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {data.processSteps.map((step: any, index: number) => (
+              <div
+                key={step.id}
+                className="rounded-2xl border border-border bg-surface p-6 shadow-soft"
+              >
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-background text-sm font-semibold text-accent">
+                  {index + 1}
+                </div>
+                <h3 className="text-lg font-semibold text-primary">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
               </div>
-              <h3 className="text-lg font-semibold text-primary">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
+            ))}
+          </div>
+        </Section>
+      )}
 
+      {/* Testimonials */}
       <Section id="testimonials" className="bg-panel">
         <SectionHeader
           title="What Our Clients Say"
@@ -325,42 +340,28 @@ export default async function HomePage() {
         <TestimonialsShowcase items={data?.testimonials || []} />
       </Section>
 
-      <Section>
-        <SectionHeader
-          title="Latest Insights"
-          description="Tips and guides to grow your business digitally."
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {(data?.blogs || []).map((blog: any) => (
-            <BlogCard key={blog.id} blog={blog} />
-          ))}
-        </div>
-      </Section>
+      {/* Blog — only if data exists */}
+      {data?.blogs?.length > 0 && (
+        <Section>
+          <SectionHeader
+            title="Latest Insights"
+            description="Tips and guides to grow your business digitally."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {data.blogs.map((blog: any) => (
+              <BlogCard key={blog.id} blog={blog} />
+            ))}
+          </div>
+        </Section>
+      )}
 
-      <Section className="bg-panel">
-        <SectionHeader title="Frequently Asked Questions" />
-        <div className="mx-auto max-w-3xl space-y-3">
-          {(data?.faqs || []).map((faq: any) => (
-            <details
-              key={faq.id}
-              className="group rounded-2xl border border-border bg-background px-5 py-4 shadow-soft"
-            >
-              <summary className="cursor-pointer list-none font-medium text-primary marker:content-none">
-                <div className="flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-muted transition group-open:rotate-45">+</span>
-                </div>
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </Section>
-
+      {/* About */}
       <Section id="about">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <p className="mb-3 text-sm font-medium text-accent">Why MBD Solutions</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-accent">
+              Why MBD Solutions
+            </p>
             <h2 className="text-heading font-semibold tracking-tight text-foreground">
               Software That Fits How You Work
             </h2>
@@ -387,29 +388,27 @@ export default async function HomePage() {
               <ContentImage src={brandImages.aboutOffice} alt="MBD Solutions office" fill />
             </div>
           </div>
-          <Card className="bg-primary text-primary-foreground">
-            <CardContent className="space-y-4 p-8">
-              <h3 className="text-2xl font-semibold text-primary-foreground">Ready to start?</h3>
-              <p className="text-primary-foreground/70">
-                Share your requirement and get a free quote, timeline and live demo from{" "}
-                {siteConfig.founder}.
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button asChild variant="accent">
-                  <Link href="/contact">Free Consultation</Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
-                >
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="rounded-3xl border border-border bg-primary p-8 text-primary-foreground md:p-10">
+            <h3 className="text-subheading font-semibold text-primary-foreground">Ready to start?</h3>
+            <p className="mt-3 text-primary-foreground/70">
+              Share your requirement and get a free quote, timeline and live demo from{" "}
+              {siteConfig.founder}.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Button asChild variant="accent">
+                <Link href="/contact">Free Consultation</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
+              >
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
+              </Button>
+            </div>
+          </div>
         </div>
       </Section>
 

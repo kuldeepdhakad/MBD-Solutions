@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: industry.name,
       description:
         industry.description ||
-        `${industry.name} solutions by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).`,
+        `${industry.name} solutions by MBD Solutions.`,
       path: `/industries/${slug}`,
       image: industry.image,
     });
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createPageMetadata({
       title: "Industry",
       description:
-        "Industry solutions by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+        "Industry solutions by MBD Solutions.",
       path: `/industries/${slug}`,
       noIndex: true,
     });

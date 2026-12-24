@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description =
       service.metaDesc ||
       service.shortDesc ||
-      `${service.title} by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).`;
+      `${service.title} by MBD Solutions.`;
     return createPageMetadata({
       title,
       description,
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return createPageMetadata({
       title: "Service",
       description:
-        "Software and digital services by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+        "Software and digital services by MBD Solutions.",
       path: `/services/${slug}`,
       noIndex: true,
     });
@@ -92,6 +92,9 @@ export default async function ServiceDetailPage({ params }: Props) {
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">{service.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild variant="accent">
+              <Link href="/builder">Configure Custom Project</Link>
+            </Button>
             {demoUrl && (
               <Button asChild variant="outline">
                 <a href={demoUrl} target="_blank" rel="noopener noreferrer">
@@ -99,7 +102,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </a>
               </Button>
             )}
-            <Button asChild variant="accent">
+            <Button asChild variant="default">
               <Link href="/contact">Get a Quote</Link>
             </Button>
             <Button asChild variant="whatsapp">

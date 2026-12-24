@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/section";
@@ -12,7 +12,7 @@ import { getIndustryImage } from "@/lib/images";
 export const metadata: Metadata = createPageMetadata({
   title: "Industries",
   description:
-    "Digital solutions for healthcare, fitness, restaurants, education, real estate and more by Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Digital solutions for healthcare, fitness, restaurants, education, real estate and more by MBD Solutions.",
   path: "/industries",
 });
 

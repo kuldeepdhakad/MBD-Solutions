@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { BlogCard } from "@/components/shared/blog-card";
@@ -8,7 +8,7 @@ import { getList } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Blog",
   description:
-    "Tips and guides to grow your business digitally from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Tips and guides to grow your business digitally from MBD Solutions.",
   path: "/blog",
 });
 

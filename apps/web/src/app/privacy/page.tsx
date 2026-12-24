@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { siteConfig } from "@/lib/api";
@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy policy for Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) and how we handle your data.",
+    "Privacy policy for MBD Solutions and how we handle your data.",
   path: "/privacy",
 });
 

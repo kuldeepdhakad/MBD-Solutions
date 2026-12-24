@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/section";
 import { AboutShowcase } from "@/components/premium/about-showcase";
 import { CTABand } from "@/components/shared/cta";
@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "About Us",
   description:
-    "Learn about Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions), our mission, vision and journey helping businesses grow digitally across India.",
+    "Learn about MBD Solutions, our mission, vision and journey helping businesses grow digitally across India.",
   path: "/about",
 });
 

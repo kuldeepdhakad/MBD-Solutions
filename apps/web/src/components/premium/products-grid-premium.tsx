@@ -36,7 +36,7 @@ export function ProductsGridPremium({ products }: { products: Product[] }) {
               initial={{ opacity: 0, scale: 0.98 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative overflow-hidden rounded-3xl border border-border bg-primary p-8 text-primary-foreground shadow-elevated lg:col-span-7 lg:p-10"
+              className="relative overflow-hidden rounded-3xl border border-border bg-primary dark:bg-surface p-8 text-primary-foreground shadow-elevated lg:col-span-7 lg:p-10"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.2),transparent_60%)]" />
               <div className="relative">

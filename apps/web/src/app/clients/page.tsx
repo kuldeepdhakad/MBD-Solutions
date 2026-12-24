@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { CTABand } from "@/components/shared/cta";
@@ -9,7 +9,7 @@ import { resolveTrustedClients } from "@/lib/home-content";
 export const metadata: Metadata = createPageMetadata({
   title: "Clients",
   description:
-    "Businesses that trust Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) for digital growth.",
+    "Businesses that trust MBD Solutions for digital growth.",
   path: "/clients",
 });
 

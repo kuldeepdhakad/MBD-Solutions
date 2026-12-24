@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/section";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = createPageMetadata({
   title: "Developer Portal",
   description:
-    "API keys, SDKs, webhooks and integration guides from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "API keys, SDKs, webhooks and integration guides from MBD Solutions.",
   path: "/developers",
 });
 

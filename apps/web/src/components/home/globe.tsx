@@ -3,12 +3,18 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-export function HeroGlobe() {
+export function HeroGlobe({ theme = "light" }: { theme?: string }) {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
+
+    const isDark = theme === "dark";
+    const meshColor = isDark ? "#0f2d6b" : "#071B4D";
+    const wireColor = isDark ? "#4d94ff" : "#1E73FF";
+    const pointColor = isDark ? "#93b4ff" : "#4D94FF";
+    const atmColor = isDark ? "#4d94ff" : "#1E73FF";
 
     const width = mount.clientWidth;
     const height = mount.clientHeight;
@@ -27,7 +33,7 @@ export function HeroGlobe() {
 
     const geometry = new THREE.SphereGeometry(1, 64, 64);
     const material = new THREE.MeshStandardMaterial({
-      color: "#071B4D",
+      color: meshColor,
       metalness: 0.35,
       roughness: 0.38,
       transparent: true,
@@ -39,7 +45,7 @@ export function HeroGlobe() {
     const wire = new THREE.Mesh(
       new THREE.SphereGeometry(1.015, 36, 36),
       new THREE.MeshBasicMaterial({
-        color: "#1E73FF",
+        color: wireColor,
         wireframe: true,
         transparent: true,
         opacity: 0.2,
@@ -50,7 +56,7 @@ export function HeroGlobe() {
     const atmosphere = new THREE.Mesh(
       new THREE.SphereGeometry(1.08, 48, 48),
       new THREE.MeshBasicMaterial({
-        color: "#1E73FF",
+        color: atmColor,
         transparent: true,
         opacity: 0.07,
         side: THREE.BackSide,
@@ -73,7 +79,7 @@ export function HeroGlobe() {
     const points = new THREE.Points(
       pointsGeo,
       new THREE.PointsMaterial({
-        color: "#4D94FF",
+        color: pointColor,
         size: 0.022,
         transparent: true,
         opacity: 0.9,
@@ -142,7 +148,7 @@ export function HeroGlobe() {
         mount.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [theme]);
 
   return (
     <div

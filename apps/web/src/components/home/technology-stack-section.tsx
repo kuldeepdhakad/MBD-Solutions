@@ -30,10 +30,10 @@ export function TechnologyStackSection({ technologies }: TechnologyStackSectionP
           transition={{ duration: 0.5 }}
           className="mx-auto mb-12 max-w-2xl text-center"
         >
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-accent">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-accent">
             Engineering Excellence
           </p>
-          <h2 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
+          <h2 className="text-heading font-semibold tracking-tight text-foreground">
             Our Technology Stack
           </h2>
           <p className="mt-4 text-muted">

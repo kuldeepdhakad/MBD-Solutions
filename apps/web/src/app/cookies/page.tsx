@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Cookie Policy",
   description:
-    "Cookie policy for Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Cookie policy for MBD Solutions.",
   path: "/cookies",
 });
 

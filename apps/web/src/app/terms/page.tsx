@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { siteConfig } from "@/lib/api";
@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Terms and Conditions",
   description:
-    "Terms and conditions for using services from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Terms and conditions for using services from MBD Solutions.",
   path: "/terms",
 });
 

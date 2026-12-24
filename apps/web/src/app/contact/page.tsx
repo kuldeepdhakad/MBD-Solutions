@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 import { PageHero } from "@/components/ui/section";
 import { ContactShowcase } from "@/components/premium/contact-showcase";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -7,7 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 export const metadata: Metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Get a free consultation from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions). Call 6263478403 or email kuldeepdhakad153@gmail.com.",
+    `Get a free consultation from MBD Solutions. Call ${siteConfig.phone} or email ${siteConfig.email}.`,
   path: "/contact",
 });
 

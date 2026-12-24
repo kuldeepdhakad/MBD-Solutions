@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = createPageMetadata({
   title: "API Documentation",
   description:
-    "REST API reference for the Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions) platform.",
+    "REST API reference for the MBD Solutions platform.",
   path: "/api-docs",
 });
 

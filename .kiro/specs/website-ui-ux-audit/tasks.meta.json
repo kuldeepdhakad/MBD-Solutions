@@ -1,0 +1,615 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Update `siteConfig.legalName` to `\"Mon Bai Dhakad Solutions\"` (remove \"Pvt. Ltd.\")": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502975901
+      }
+    ],
+    "1.2 Update `siteConfig.title` to `\"MBD Solutions — Software for India\"`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502984406
+      }
+    ],
+    "1.3 Update `siteConfig.description` to remove \"Pvt. Ltd.\" while preserving substance": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502990720
+      }
+    ],
+    "1.4 Remove \"Pvt. Ltd.\" from `siteConfig.keywords` array entries": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502996803
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503010217
+      }
+    ],
+    "1.5 Update metadata description in `app/portfolio/page.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502996985
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503016320
+      }
+    ],
+    "1.6 Update metadata description in `app/services/page.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997086
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503022256
+      }
+    ],
+    "1.7 Update metadata description in `app/pricing/page.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997269
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503028365
+      }
+    ],
+    "1.8 Update metadata description in `app/contact/page.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997354
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503034571
+      }
+    ],
+    "1.9 Update metadata description in `app/testimonials/page.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997438
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503040659
+      }
+    ],
+    "1.10 Update metadata description in `app/faqs/page.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997529
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503048759
+      }
+    ],
+    "2.1 Delete `components/home/hero-section.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997613
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503055257
+      }
+    ],
+    "2.2 Delete `components/home/hero-ecosystem.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997698
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503061620
+      }
+    ],
+    "2.3 Delete `components/home/hero-macbook-dashboard.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997767
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503068263
+      }
+    ],
+    "2.4 Delete `components/home/hero-macbook-showcase.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997855
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503382235
+      }
+    ],
+    "2.5 Delete `components/home/hero-metrics.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502997923
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503388713
+      }
+    ],
+    "2.6 Delete `components/home/hero-trust-strip.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998020
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503395366
+      }
+    ],
+    "2.7 Delete `components/home/digital-command-center.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998120
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503401551
+      }
+    ],
+    "2.8 Delete `components/home/command-center-globe.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998207
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503408059
+      }
+    ],
+    "2.9 Delete `components/home/enterprise-globe.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998286
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503414832
+      }
+    ],
+    "2.10 Delete `components/home/premium-globe.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998397
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503421763
+      }
+    ],
+    "2.11 Delete `components/home/premium-globe-client.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998501
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503428349
+      }
+    ],
+    "2.12 Delete `components/home/testimonials-grid.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998606
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503435076
+      }
+    ],
+    "2.13 Delete `components/effects/custom-cursor.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998703
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503443714
+      }
+    ],
+    "2.14 Delete `components/effects/lenis-scroll.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502998851
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503449353
+      }
+    ],
+    "2.15 Delete `components/effects/smooth-scroll.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999002
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503457670
+      }
+    ],
+    "2.16 Delete `components/effects/magnetic-wrap.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999185
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503464151
+      }
+    ],
+    "2.17 Delete `components/effects/premium-background.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999305
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503470786
+      }
+    ],
+    "2.18 Delete `components/premium/gsap-reveal.tsx`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999385
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503477387
+      }
+    ],
+    "2.19 Run `npm run build` in `apps/web` and confirm zero missing-module errors": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999494
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503484986
+      }
+    ],
+    "3.1 Change header background condition from `scrolled || isDark` to `scrolled` only; add `dark:bg-background/90` as base dark style": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999595
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503493241
+      }
+    ],
+    "3.2 Add `text-primary` to active nav link; change inactive to `text-muted hover:text-primary`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999666
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503500043
+      }
+    ],
+    "3.3 Fix mobile drawer item active state to `bg-panel text-primary`; inactive to `hover:bg-panel hover:text-primary`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999745
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503508811
+      }
+    ],
+    "4.1 Update `components/home/globe.tsx` to accept `theme?: string` prop and derive mesh/wire colour from theme": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797502999901
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503834482
+      }
+    ],
+    "4.2 Update `components/home/hero-globe.tsx` to read `resolvedTheme` from `useTheme()` and pass it to `HeroGlobe`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000004
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503841488
+      }
+    ],
+    "5.1 In `components/premium/about-showcase.tsx`: replace `text-3xl font-bold` / `text-4xl font-bold` section `h2` with `text-heading font-semibold`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000112
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503848441
+      }
+    ],
+    "5.2 In `components/premium/about-showcase.tsx`: replace `text-2xl font-bold` subheadings with `text-subheading font-semibold`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000204
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503855250
+      }
+    ],
+    "5.3 In `components/home/technology-stack-section.tsx`: replace `text-3xl font-bold md:text-4xl` with `text-heading font-semibold`; fix eyebrow class": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000301
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503863370
+      }
+    ],
+    "5.4 In `components/ui/section.tsx` `PageHero`: replace ad-hoc responsive heading sizes on `h1` with `text-display font-semibold`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000468
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503869484
+      }
+    ],
+    "6.1 In `components/premium/about-showcase.tsx`: delete the static stats grid block": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000556
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503876721
+      }
+    ],
+    "6.2 In `components/premium/about-showcase.tsx`: remove the \"Meet the Founder\" CTA card; add inline text link to `/founder` instead": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000621
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503883551
+      }
+    ],
+    "6.3 In `app/page.tsx`: remove the inline \"Ready to start?\" `Card` block from the About section": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000703
+      },
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503890075
+      }
+    ],
+    "6.4 In `app/page.tsx`: wrap \"Our Development Process\" section with `{data?.processSteps?.length > 0 && ...}`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000768
+      }
+    ],
+    "6.5 In `app/page.tsx`: wrap \"Latest Insights\" section with `{data?.blogs?.length > 0 && ...}`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000845
+      }
+    ],
+    "6.6 In `app/page.tsx`: remove the \"Frequently Asked Questions\" section entirely": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503000923
+      }
+    ],
+    "7.1 In `app/testimonials/page.tsx`: delete the second `<section>` that renders the duplicate testimonials": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001003
+      }
+    ],
+    "7.2 Confirm the page renders testimonials once via `TestimonialsShowcase`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001087
+      }
+    ],
+    "8.1 Create `components/shared/faq-accordion.tsx` with `{ faqs: { id: string; question: string; answer: string }[] }` props": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001155
+      }
+    ],
+    "8.2 Update `app/faqs/page.tsx` to import and use `FaqAccordion` instead of inline markup": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001232
+      }
+    ],
+    "9.1 In `components/layout/footer.tsx`: update footer grid to `grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6`": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001317
+      }
+    ],
+    "9.2 In `components/home/portfolio-showcase.tsx`: replace `lg:[direction:rtl]` with `lg:order-last` on the image column": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001402
+      }
+    ],
+    "10.1 Run `npm run build` in `apps/web` and confirm zero errors": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001537
+      }
+    ],
+    "10.2 Manually toggle dark mode on key pages and confirm correct rendering in both themes": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001664
+      }
+    ],
+    "10.3 Add `role=\"status\"` to the \"Serving clients across India\" status text in homepage hero": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001752
+      }
+    ],
+    "10.4 Confirm all `<details>/<summary>` FAQ elements open and close with keyboard": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001817
+      }
+    ],
+    "10.5 Confirm no \"Pvt. Ltd.\" appears in any rendered page or meta tag": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503001886
+      }
+    ],
+    "1. Fix branding in `lib/site.ts` and all metadata descriptions": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503048973
+      }
+    ],
+    "2. Delete all dead and orphaned component files": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503485998
+      }
+    ],
+    "3. Fix header scroll condition, active nav links, and mobile drawer": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503509259
+      }
+    ],
+    "4. Fix Three.js globe visibility in dark mode": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503841776
+      }
+    ],
+    "5. Replace hardcoded heading sizes with design-system tokens": [
+      {
+        "executionId": "35bab77a-e766-4f7d-824f-44ed9855ed64",
+        "chatSessionId": "sess_db5473d0-bc06-4aac-b846-d2085e90f86b",
+        "timestamp": 1797503870090
+      }
+    ]
+  }
+}

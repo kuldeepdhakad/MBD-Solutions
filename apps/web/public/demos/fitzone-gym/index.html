@@ -4,8 +4,8 @@
   <base href="/demos/fitzone-gym/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FitZone Gym - Fitness demo with membership plans, BMI calculator, trainers & workout programs by MBD Solutions.">
-  <title>FitZone Gym | Fitness Center Demo – MBD Solutions</title>
+  <meta name="description" content="FitZone Pro - Complete Gym & Fitness Management System with Member Management, Attendance, Billing & Trainer Portals by MBD Solutions.">
+  <title>FitZone Pro | Real Gym Management System – MBD Solutions</title>
   <link rel="icon" type="image/svg+xml" href="/assets/logos/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,345 +16,632 @@
 <body>
   <div class="demo-badge">Demo by <a href="/">MBD Solutions</a></div>
 
+  <!-- Main Navigation Header -->
   <header class="demo-header">
     <nav class="demo-nav container">
       <a href="#home" class="demo-logo">
         <span class="demo-logo-icon">💪</span>
-        FitZone Gym
+        FitZone Pro
       </a>
       <button class="demo-nav-toggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <ul class="demo-nav-links">
-        <li><a href="#plans">Plans</a></li>
-        <li><a href="#trainers">Trainers</a></li>
-        <li><a href="#bmi">BMI Calculator</a></li>
-        <li><a href="#diet">Diet Plans</a></li>
-        <li><a href="#workouts">Workouts</a></li>
-        <li><a href="#attendance">Attendance</a></li>
-        <li><a href="#register">Join Now</a></li>
+        <li><a href="#home" class="nav-tab active" data-view="public">Public Site</a></li>
+        <li><a href="#plans" class="nav-tab" data-view="public">Plans</a></li>
+        <li><a href="#bmi" class="nav-tab" data-view="public">BMI Calculator</a></li>
+        <li><a href="#attendance" class="nav-tab" data-view="public">Attendance Station</a></li>
+        <li><a href="#admin-portal" class="nav-tab btn-admin-tab" data-view="admin">📊 Admin Portal</a></li>
+        <li>
+          <button type="button" id="btn-toggle-admin" class="btn btn-sm btn-primary">
+            🔐 Admin Login
+          </button>
+        </li>
         <li><a href="/" class="btn btn-sm btn-outline">← MBD Solutions</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="demo-hero" id="home">
-    <div class="demo-hero-bg"></div>
-    <div class="demo-hero-orb demo-hero-orb-1"></div>
-    <div class="demo-hero-orb demo-hero-orb-2"></div>
-    <div class="container demo-hero-content">
-      <span class="section-tag">Transform Your Body</span>
-      <h1>Train Hard, <span>Live Strong</span></h1>
-      <p class="demo-hero-sub">Premium fitness center with expert trainers, personalized diet plans, and state-of-the-art equipment. Start from ₹999/month.</p>
-      <div class="demo-hero-actions">
-        <a href="#register" class="btn btn-primary">Join FitZone</a>
-        <a href="#" id="hero-wa" class="btn btn-whatsapp">WhatsApp Join Now</a>
-        <a href="#plans" class="btn btn-outline">View Plans</a>
+  <!-- Admin Status Bar (When Logged In) -->
+  <div id="admin-banner" class="admin-banner hidden">
+    <div class="container admin-banner-content">
+      <span>⚡ <strong>Admin Mode Active</strong> — Logged in as <span id="admin-user-email">admin@fitzone.com</span> <span id="db-sync-status" class="sync-status-badge sync-online" style="margin-left:0.5rem; font-size:0.75rem; padding:0.15rem 0.5rem; border-radius:999px; background:rgba(34,197,94,0.2); color:#4ade80; border:1px solid rgba(34,197,94,0.4);">🟢 PostgreSQL Connected</span></span>
+      <div class="admin-banner-actions">
+        <button type="button" id="btn-quick-add-member" class="btn btn-xs btn-outline">+ Add Member</button>
+        <button type="button" id="btn-quick-payment" class="btn btn-xs btn-outline">+ Collect Fee</button>
+        <button type="button" id="btn-reset-db" class="btn btn-xs btn-danger">Reset Data</button>
+        <button type="button" id="btn-logout" class="btn btn-xs btn-secondary">Logout</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="plans">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Monthly Packages</span>
-        <h2>Membership Plans</h2>
-        <p>Choose the plan that fits your fitness goals and budget.</p>
-      </div>
-      <div class="grid-3 reveal">
-        <div class="glass glass-card plan-card">
-          <h3 style="font-family: var(--font-display);">Basic</h3>
-          <div class="plan-price">₹999<span>/month</span></div>
-          <ul class="plan-features">
-            <li>Gym floor access</li>
-            <li>Cardio equipment</li>
-            <li>Locker facility</li>
-            <li>Group classes (2/week)</li>
-            <li>Basic workout plan</li>
-          </ul>
-          <button class="btn btn-outline btn-block select-plan" data-plan="Basic - ₹999/month">Select Plan</button>
-        </div>
-        <div class="glass glass-card plan-card featured">
-          <span class="plan-badge">Popular</span>
-          <h3 style="font-family: var(--font-display);">Premium</h3>
-          <div class="plan-price">₹1999<span>/month</span></div>
-          <ul class="plan-features">
-            <li>Everything in Basic</li>
-            <li>Personal trainer (4 sessions)</li>
-            <li>Custom diet plan</li>
-            <li>All group classes</li>
-            <li>Steam & sauna access</li>
-            <li>Progress tracking app</li>
-          </ul>
-          <button class="btn btn-primary btn-block select-plan" data-plan="Premium - ₹1999/month">Select Plan</button>
-        </div>
-        <div class="glass glass-card plan-card">
-          <h3 style="font-family: var(--font-display);">VIP</h3>
-          <div class="plan-price">₹2999<span>/month</span></div>
-          <ul class="plan-features">
-            <li>Everything in Premium</li>
-            <li>Dedicated personal trainer</li>
-            <li>Nutritionist consultation</li>
-            <li>Priority equipment access</li>
-            <li>Supplement guidance</li>
-            <li>24/7 gym access</li>
-          </ul>
-          <button class="btn btn-outline btn-block select-plan" data-plan="VIP - ₹2999/month">Select Plan</button>
+  <!-- PUBLIC SECTION -->
+  <main id="public-view">
+    <section class="demo-hero" id="home">
+      <div class="demo-hero-bg"></div>
+      <div class="demo-hero-orb demo-hero-orb-1"></div>
+      <div class="demo-hero-orb demo-hero-orb-2"></div>
+      <div class="container demo-hero-content">
+        <span class="section-tag">Enterprise Gym ERP Software</span>
+        <h1>Power Your <span>Gym Operations</span></h1>
+        <p class="demo-hero-sub">Complete functional platform for membership management, attendance tracking, trainer schedules, fee collection, and expired member tracking.</p>
+        <div class="demo-hero-actions">
+          <a href="#register" class="btn btn-primary">Join FitZone</a>
+          <button type="button" id="hero-admin-demo" class="btn btn-accent">Launch Admin Dashboard</button>
+          <a href="#attendance" class="btn btn-outline">Check-In Station</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="trainers" style="background: rgba(0,0,0,0.2);">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Expert Coaches</span>
-        <h2>Trainer Profiles</h2>
-        <p>Certified professionals to guide your fitness journey.</p>
-      </div>
-      <div class="grid-3 reveal">
-        <div class="glass glass-card trainer-card">
-          <div class="trainer-avatar">🏋️</div>
-          <h4>Rahul Singh</h4>
-          <p class="trainer-role">Head Strength Coach</p>
-          <p>10+ years experience in powerlifting and bodybuilding. Certified ACE trainer.</p>
+    <!-- Plans Section -->
+    <section id="plans">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Membership Tiers</span>
+          <h2>Membership Plans</h2>
+          <p>Choose the plan that fits your fitness goals and budget.</p>
         </div>
-        <div class="glass glass-card trainer-card">
-          <div class="trainer-avatar">🧘</div>
-          <h4>Priya Kapoor</h4>
-          <p class="trainer-role">Yoga & Flexibility Expert</p>
-          <p>Specializes in yoga, pilates, and injury rehabilitation programs.</p>
-        </div>
-        <div class="glass glass-card trainer-card">
-          <div class="trainer-avatar">🏃</div>
-          <h4>Vikram Joshi</h4>
-          <p class="trainer-role">Cardio & HIIT Specialist</p>
-          <p>Expert in fat loss, endurance training, and metabolic conditioning.</p>
+        <div class="grid-3 reveal" id="plans-container">
+          <!-- Rendered dynamically -->
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="bmi">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Health Check</span>
-        <h2>BMI Calculator</h2>
-        <p>Calculate your Body Mass Index and get personalized fitness advice.</p>
+    <!-- Trainers Section -->
+    <section id="trainers" style="background: rgba(0,0,0,0.2);">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Certified Coaches</span>
+          <h2>Trainer Profiles</h2>
+          <p>Expert trainers dedicated to your fitness journey.</p>
+        </div>
+        <div class="grid-3 reveal" id="trainers-public-grid">
+          <!-- Rendered dynamically -->
+        </div>
       </div>
-      <div class="glass glass-card bmi-calculator reveal">
-        <div class="form-row-2">
+    </section>
+
+    <!-- BMI Calculator -->
+    <section id="bmi">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Health Metrics</span>
+          <h2>BMI Calculator</h2>
+          <p>Calculate your Body Mass Index and get personalized workout advice.</p>
+        </div>
+        <div class="glass glass-card bmi-calculator reveal">
+          <div class="form-row-2">
+            <div class="form-row">
+              <label for="bmi-weight">Weight (kg)</label>
+              <input type="number" id="bmi-weight" placeholder="e.g. 72" min="20" max="300">
+            </div>
+            <div class="form-row">
+              <label for="bmi-height">Height (cm)</label>
+              <input type="number" id="bmi-height" placeholder="e.g. 175" min="100" max="250">
+            </div>
+          </div>
+          <button type="button" id="calc-bmi" class="btn btn-primary btn-block" style="margin-top: 1rem;">Calculate BMI</button>
+          <div class="bmi-result" id="bmi-result">
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Your BMI Score</p>
+            <div class="bmi-value" id="bmi-value">0</div>
+            <p class="bmi-category" id="bmi-category">—</p>
+            <p class="bmi-advice" id="bmi-advice">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Attendance Check-In Station -->
+    <section id="attendance" style="background: rgba(0,0,0,0.2);">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Interactive Terminal</span>
+          <h2>Member Check-In Terminal</h2>
+          <p>Select your member name or enter Member ID / Mobile number to check in/out.</p>
+        </div>
+        <div class="glass glass-card attendance-demo reveal">
+          <div class="form-row" style="margin-bottom: 1.25rem;">
+            <label for="checkin-member-select">Select Member or Enter ID/Phone</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <select id="checkin-member-select" style="flex: 1;">
+                <option value="">-- Select Member --</option>
+              </select>
+            </div>
+          </div>
+          <div class="attendance-icon" id="attendance-icon">⏸️</div>
+          <p id="attendance-status-text">Status: <strong>Ready for Check-In</strong></p>
+          <div class="attendance-actions">
+            <button type="button" id="check-in" class="btn btn-primary">Check In Now</button>
+            <button type="button" id="check-out" class="btn btn-outline" disabled>Check Out</button>
+          </div>
+          <h4 style="font-family: var(--font-display); margin-bottom: 0.75rem; text-align: left;">Live Check-In Log</h4>
+          <ul class="attendance-log" id="attendance-log">
+            <!-- Rendered dynamically -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Member Registration Section -->
+    <section id="register">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Instant Registration</span>
+          <h2>Register New Member</h2>
+          <p>Fill out the form below to register a new member in the FitZone database.</p>
+        </div>
+        <form id="membership-form" class="glass glass-card form-grid reveal" style="max-width: 600px; margin-inline: auto;">
           <div class="form-row">
-            <label for="bmi-weight">Weight (kg)</label>
-            <input type="number" id="bmi-weight" placeholder="e.g. 70" min="20" max="300">
+            <label for="mem-name">Full Name *</label>
+            <input type="text" id="mem-name" placeholder="Member full name" required>
           </div>
-          <div class="form-row">
-            <label for="bmi-height">Height (cm)</label>
-            <input type="number" id="bmi-height" placeholder="e.g. 175" min="100" max="250">
+          <div class="form-row-2">
+            <div class="form-row">
+              <label for="mem-phone">Mobile Number *</label>
+              <input type="tel" id="mem-phone" placeholder="10-digit phone" required>
+            </div>
+            <div class="form-row">
+              <label for="mem-email">Email Address</label>
+              <input type="email" id="mem-email" placeholder="email@domain.com">
+            </div>
           </div>
-        </div>
-        <button type="button" id="calc-bmi" class="btn btn-primary btn-block" style="margin-top: 1rem;">Calculate BMI</button>
-        <div class="bmi-result" id="bmi-result">
-          <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Your BMI</p>
-          <div class="bmi-value" id="bmi-value">0</div>
-          <p class="bmi-category" id="bmi-category">—</p>
-          <p class="bmi-advice" id="bmi-advice">—</p>
-        </div>
+          <div class="form-row-2">
+            <div class="form-row">
+              <label for="mem-plan">Select Plan *</label>
+              <select id="mem-plan" required>
+                <option value="Basic">Basic (₹999/mo)</option>
+                <option value="Premium" selected>Premium (₹1,999/mo)</option>
+                <option value="VIP">VIP (₹2,999/mo)</option>
+                <option value="Annual Elite">Annual Elite (₹19,999/yr)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="mem-duration">Duration *</label>
+              <select id="mem-duration" required>
+                <option value="1">1 Month</option>
+                <option value="3" selected>3 Months</option>
+                <option value="6">6 Months</option>
+                <option value="12">12 Months</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-row">
+              <label for="mem-trainer">Assigned Trainer</label>
+              <select id="mem-trainer">
+                <!-- Dynamically loaded -->
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="mem-payment-status">Initial Payment Status</label>
+              <select id="mem-payment-status">
+                <option value="Paid">Paid (Full)</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Submit & Register Member</button>
+          <button type="button" id="wa-join" class="btn btn-whatsapp btn-block">Register via WhatsApp</button>
+        </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section id="diet" style="background: rgba(0,0,0,0.2);">
+  <!-- ADMIN MANAGEMENT PORTAL SECTION -->
+  <section id="admin-portal" class="admin-portal-wrapper">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Nutrition</span>
-        <h2>Diet Plans</h2>
-        <p>Customized meal plans designed by certified nutritionists.</p>
+      <div class="admin-portal-header">
+        <div>
+          <h2>📊 Gym Management Admin Dashboard</h2>
+          <p>Real database-driven statistics, member management, attendance logs, and fee collection.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" id="btn-admin-add-member" class="btn btn-primary">+ Add New Member</button>
+          <button type="button" id="btn-admin-collect-fee" class="btn btn-accent">+ Record Payment</button>
+        </div>
       </div>
-      <div class="grid-3 reveal">
-        <div class="glass glass-card diet-card">
-          <h4>🥗 Lean Cut Plan</h4>
-          <p>High protein, low carb diet for fat loss. 1800 calories/day with 5 meals.</p>
-          <div class="diet-tags">
-            <span class="diet-tag">High Protein</span>
-            <span class="diet-tag">Low Carb</span>
-            <span class="diet-tag">Fat Loss</span>
+
+      <!-- Live Statistics Grid -->
+      <div class="grid-4 admin-stats-grid">
+        <div class="glass glass-card stat-box">
+          <div class="stat-icon">👥</div>
+          <div>
+            <span class="stat-label">Total Members</span>
+            <strong id="stat-total-members">0</strong>
           </div>
         </div>
-        <div class="glass glass-card diet-card">
-          <h4>💪 Mass Builder Plan</h4>
-          <p>Calorie surplus with balanced macros for muscle gain. 2800 calories/day.</p>
-          <div class="diet-tags">
-            <span class="diet-tag">High Calorie</span>
-            <span class="diet-tag">Muscle Gain</span>
-            <span class="diet-tag">Protein Rich</span>
+        <div class="glass glass-card stat-box">
+          <div class="stat-icon text-success">✅</div>
+          <div>
+            <span class="stat-label">Active Members</span>
+            <strong id="stat-active-members">0</strong>
           </div>
         </div>
-        <div class="glass glass-card diet-card">
-          <h4>⚖️ Balanced Life Plan</h4>
-          <p>Maintain your physique with balanced nutrition. 2200 calories/day.</p>
-          <div class="diet-tags">
-            <span class="diet-tag">Balanced</span>
-            <span class="diet-tag">Maintenance</span>
-            <span class="diet-tag">Flexible</span>
+        <div class="glass glass-card stat-box">
+          <div class="stat-icon text-warning">⚠️</div>
+          <div>
+            <span class="stat-label">Expiring / Expired</span>
+            <strong id="stat-expired-members">0</strong>
           </div>
+        </div>
+        <div class="glass glass-card stat-box">
+          <div class="stat-icon text-accent">💰</div>
+          <div>
+            <span class="stat-label">Total Collections</span>
+            <strong id="stat-total-revenue">₹0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Stats Row -->
+      <div class="grid-3 admin-stats-secondary" style="margin-top: 1rem;">
+        <div class="glass glass-card stat-box-sm">
+          <span>Today's Check-Ins: <strong id="stat-today-attendance">0</strong></span>
+        </div>
+        <div class="glass glass-card stat-box-sm">
+          <span>Pending Fees: <strong id="stat-pending-fees">₹0</strong></span>
+        </div>
+        <div class="glass glass-card stat-box-sm">
+          <span>Active Trainers: <strong id="stat-trainers-count">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Expiring / Expired Warning Alert Table -->
+      <div id="expiring-alert-box" class="admin-alert-box hidden" style="margin-top: 1.5rem;">
+        <h3 style="display:flex; align-items:center; gap:0.5rem; color:#f59e0b; margin-bottom: 0.75rem;">
+          ⚠️ Memberships Requiring Renewal / Attention
+        </h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Member ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Plan</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="expiring-members-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tabs Navigation -->
+      <div class="admin-tabs" style="margin-top: 2rem;">
+        <button type="button" class="admin-tab-btn active" data-tab="members">Members Directory</button>
+        <button type="button" class="admin-tab-btn" data-tab="payments">Fee Collections & Receipts</button>
+        <button type="button" class="admin-tab-btn" data-tab="attendance">Attendance Logs</button>
+        <button type="button" class="admin-tab-btn" data-tab="trainers">Trainer Management</button>
+      </div>
+
+      <!-- TAB 1: MEMBERS DIRECTORY -->
+      <div id="tab-members" class="admin-tab-content active">
+        <div class="filter-toolbar">
+          <div class="search-input-wrapper">
+            <input type="text" id="member-search" aria-label="Search members" placeholder="🔍 Search member name, ID, or phone...">
+          </div>
+          <div class="filter-group">
+            <select id="filter-status" aria-label="Filter members by status">
+              <option value="ALL">All Statuses</option>
+              <option value="ACTIVE">Active Only</option>
+              <option value="EXPIRING">Expiring Soon (&lt; 7 Days)</option>
+              <option value="EXPIRED">Expired Only</option>
+              <option value="PENDING">Pending Fee Only</option>
+            </select>
+            <select id="filter-plan" aria-label="Filter members by plan">
+              <option value="ALL">All Plans</option>
+              <option value="Basic">Basic</option>
+              <option value="Premium">Premium</option>
+              <option value="VIP">VIP</option>
+              <option value="Annual Elite">Annual Elite</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Member Name</th>
+                <th>Phone</th>
+                <th>Plan</th>
+                <th>Start Date</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th>Fee</th>
+                <th>Trainer</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="members-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: PAYMENTS & FEE COLLECTIONS -->
+      <div id="tab-payments" class="admin-tab-content">
+        <div class="filter-toolbar">
+          <h3>Collection Records & Payment History</h3>
+          <button type="button" id="btn-modal-record-payment" class="btn btn-primary btn-sm">+ Record Payment</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Receipt ID</th>
+                <th>Date</th>
+                <th>Member Name</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Mode</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="payments-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: ATTENDANCE LOGS -->
+      <div id="tab-attendance" class="admin-tab-content">
+        <div class="filter-toolbar">
+          <h3>Daily Member Attendance History</h3>
+          <span class="text-muted" style="font-size:0.9rem;">Auto-logged from terminal or manual admin check-in</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Member ID</th>
+                <th>Member Name</th>
+                <th>Date</th>
+                <th>Check-In Time</th>
+                <th>Check-Out Time</th>
+                <th>Workout Duration</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-attendance-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: TRAINER MANAGEMENT -->
+      <div id="tab-trainers" class="admin-tab-content">
+        <div class="filter-toolbar">
+          <h3>Trainer Roster & Assigned Members</h3>
+          <button type="button" id="btn-modal-add-trainer" class="btn btn-primary btn-sm">+ Add Trainer</button>
+        </div>
+        <div class="grid-3" id="admin-trainers-grid">
+          <!-- Dynamically populated -->
         </div>
       </div>
     </div>
   </section>
 
-  <section id="workouts">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Training Programs</span>
-        <h2>Workout Programs</h2>
-        <p>Structured programs for every fitness level.</p>
-      </div>
-      <div class="grid-2 reveal">
-        <div class="glass glass-card workout-card">
-          <h4>🔥 Beginner Full Body</h4>
-          <div class="workout-meta"><span>⏱ 45 min</span><span>📅 3 days/week</span><span>🎯 Fat Loss</span></div>
-          <p>Perfect for newcomers. Full body compound movements with progressive overload.</p>
-        </div>
-        <div class="glass glass-card workout-card">
-          <h4>💪 Intermediate Push/Pull/Legs</h4>
-          <div class="workout-meta"><span>⏱ 60 min</span><span>📅 6 days/week</span><span>🎯 Muscle Gain</span></div>
-          <p>Split routine targeting specific muscle groups for optimal hypertrophy.</p>
-        </div>
-        <div class="glass glass-card workout-card">
-          <h4>🏃 HIIT Cardio Blast</h4>
-          <div class="workout-meta"><span>⏱ 30 min</span><span>📅 4 days/week</span><span>🎯 Endurance</span></div>
-          <p>High intensity interval training for maximum calorie burn and stamina.</p>
-        </div>
-        <div class="glass glass-card workout-card">
-          <h4>🧘 Flexibility & Recovery</h4>
-          <div class="workout-meta"><span>⏱ 40 min</span><span>📅 2 days/week</span><span>🎯 Mobility</span></div>
-          <p>Stretching, foam rolling, and yoga flows for injury prevention.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="attendance" style="background: rgba(0,0,0,0.2);">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Track Progress</span>
-        <h2>Attendance Tracking Demo</h2>
-        <p>Simulate check-in and check-out to track your gym sessions.</p>
-      </div>
-      <div class="glass glass-card attendance-demo reveal">
-        <div class="attendance-icon" id="attendance-icon">⏸️</div>
-        <p id="attendance-status-text">Status: <strong>Not Checked In</strong></p>
-        <div class="attendance-actions">
-          <button type="button" id="check-in" class="btn btn-primary">Check In</button>
-          <button type="button" id="check-out" class="btn btn-outline" disabled>Check Out</button>
-        </div>
-        <h4 style="font-family: var(--font-display); margin-bottom: 0.75rem; text-align: left;">Session Log</h4>
-        <ul class="attendance-log" id="attendance-log">
-          <li>No attendance records yet.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="success">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Real Results</span>
-        <h2>Success Stories</h2>
-        <p>Members who transformed their lives at FitZone Gym.</p>
-      </div>
-      <div class="grid-3 reveal">
-        <div class="glass glass-card success-card">
-          <div class="success-before-after">
-            <div class="success-stat"><strong>95 kg</strong><span>Before</span></div>
-            <span class="success-arrow">→</span>
-            <div class="success-stat"><strong>72 kg</strong><span>After</span></div>
-          </div>
-          <p>"Lost 23 kg in 6 months with Premium plan and Rahul's guidance. Life-changing!"</p>
-          <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--accent-light); font-weight: 600;">— Arjun Malhotra</p>
-        </div>
-        <div class="glass glass-card success-card">
-          <div class="success-before-after">
-            <div class="success-stat"><strong>55 kg</strong><span>Before</span></div>
-            <span class="success-arrow">→</span>
-            <div class="success-stat"><strong>62 kg</strong><span>After</span></div>
-          </div>
-          <p>"Gained healthy muscle mass with Mass Builder diet plan. Feeling stronger every day!"</p>
-          <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--accent-light); font-weight: 600;">— Neha Gupta</p>
-        </div>
-        <div class="glass glass-card success-card">
-          <div class="success-before-after">
-            <div class="success-stat"><strong>0</strong><span>Before</span></div>
-            <span class="success-arrow">→</span>
-            <div class="success-stat"><strong>5K</strong><span>After</span></div>
-          </div>
-          <p>"Went from couch to completing my first 5K run. Vikram's HIIT program is amazing!"</p>
-          <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--accent-light); font-weight: 600;">— Rohit Sharma</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="register" style="background: rgba(0,0,0,0.2);">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Get Started</span>
-        <h2>Membership Registration</h2>
-        <p>Fill the form below to join FitZone Gym today.</p>
-      </div>
-      <form id="membership-form" class="glass glass-card form-grid reveal" style="max-width: 560px; margin-inline: auto;">
-        <div class="form-row">
-          <label for="mem-name">Full Name</label>
-          <input type="text" id="mem-name" placeholder="Your full name" required>
-        </div>
-        <div class="form-row">
-          <label for="mem-phone">Mobile Number</label>
-          <input type="tel" id="mem-phone" placeholder="10-digit mobile" required>
-        </div>
-        <div class="form-row">
-          <label for="mem-plan">Selected Plan</label>
-          <select id="mem-plan">
-            <option value="Basic - ₹999/month">Basic - ₹999/month</option>
-            <option value="Premium - ₹1999/month" selected>Premium - ₹1999/month</option>
-            <option value="VIP - ₹2999/month">VIP - ₹2999/month</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="mem-goal">Fitness Goal</label>
-          <select id="mem-goal">
-            <option>Weight Loss</option>
-            <option>Muscle Gain</option>
-            <option>General Fitness</option>
-            <option>Endurance Training</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Register Membership</button>
-        <button type="button" id="wa-join" class="btn btn-whatsapp btn-block">Join via WhatsApp</button>
-      </form>
-    </div>
-  </section>
-
+  <!-- CTA Section -->
   <section class="mbd-cta">
     <div class="container reveal">
-      <h3>Want a Similar Website?</h3>
-      <p>Get a professional gym website like FitZone for your fitness center.</p>
+      <h3>Want This Gym Software for Your Fitness Center?</h3>
+      <p>Get a custom Gym ERP & Website tailored to your business requirements.</p>
       <div class="mbd-cta-contacts">
-        <a href="https://wa.me/916263478403?text=Hello%20MBD%20Solutions%2C%20I%20want%20a%20website%20like%20FitZone%20Gym." class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp: Kuldeep Dhakad — 6263478403</a>
+        <a href="https://wa.me/916263478403?text=Hello%20MBD%20Solutions%2C%20I%20want%20a%20Gym%20Management%20Software%20like%20FitZone%20Pro." class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp: Kuldeep Dhakad — 6263478403</a>
         <a href="mailto:kuldeepdhakad153@gmail.com" class="btn btn-outline">kuldeepdhakad153@gmail.com</a>
       </div>
       <p class="mbd-powered">Powered by <a href="/">MBD Solutions</a> — Mon Bai Dhakad Solutions</p>
     </div>
   </section>
 
+  <!-- MODALS -->
+
+  <!-- Admin Login Modal -->
+  <div id="modal-login" class="modal-backdrop hidden">
+    <div class="modal-box glass">
+      <button type="button" class="modal-close">&times;</button>
+      <h3>🔐 Admin Login</h3>
+      <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1.25rem;">Default Demo Credentials: <code>admin@fitzone.com</code> / <code>admin123</code></p>
+      <form id="form-admin-login">
+        <div class="form-row">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" value="admin@fitzone.com" required>
+        </div>
+        <div class="form-row">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" value="admin123" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Sign In to Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Member Details & Profile Modal -->
+  <div id="modal-member-profile" class="modal-backdrop hidden">
+    <div class="modal-box glass modal-lg">
+      <button type="button" class="modal-close">&times;</button>
+      <div id="profile-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Member Modal -->
+  <div id="modal-edit-member" class="modal-backdrop hidden">
+    <div class="modal-box glass">
+      <button type="button" class="modal-close">&times;</button>
+      <h3 id="modal-member-title">Register / Edit Member</h3>
+      <form id="form-edit-member" style="margin-top: 1rem;">
+        <input type="hidden" id="edit-mem-id">
+        <div class="form-row">
+          <label for="edit-mem-name">Full Name *</label>
+          <input type="text" id="edit-mem-name" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="edit-mem-phone">Mobile Number *</label>
+            <input type="tel" id="edit-mem-phone" required>
+          </div>
+          <div class="form-row">
+            <label for="edit-mem-email">Email</label>
+            <input type="email" id="edit-mem-email">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="edit-mem-plan">Plan</label>
+            <select id="edit-mem-plan">
+              <option value="Basic">Basic (₹999/mo)</option>
+              <option value="Premium">Premium (₹1,999/mo)</option>
+              <option value="VIP">VIP (₹2,999/mo)</option>
+              <option value="Annual Elite">Annual Elite (₹19,999/yr)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="edit-mem-trainer">Trainer</label>
+            <select id="edit-mem-trainer">
+              <!-- Dynamically loaded -->
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="edit-mem-start">Start Date</label>
+            <input type="date" id="edit-mem-start">
+          </div>
+          <div class="form-row">
+            <label for="edit-mem-expiry">Expiry Date</label>
+            <input type="date" id="edit-mem-expiry">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="edit-mem-fee-status">Fee Payment Status</label>
+            <select id="edit-mem-fee-status">
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Record Payment & Renewal Modal -->
+  <div id="modal-payment" class="modal-backdrop hidden">
+    <div class="modal-box glass">
+      <button type="button" class="modal-close">&times;</button>
+      <h3>💳 Record Fee Payment / Renewal</h3>
+      <form id="form-record-payment" style="margin-top: 1rem;">
+        <div class="form-row">
+          <label for="pay-member-select">Select Member *</label>
+          <select id="pay-member-select" required>
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="pay-type">Payment Purpose</label>
+            <select id="pay-type">
+              <option value="Plan Renewal">Membership Renewal</option>
+              <option value="New Membership">New Membership</option>
+              <option value="Personal Training">Personal Training</option>
+              <option value="Locker Fee">Locker Fee</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="pay-amount">Amount (₹) *</label>
+            <input type="number" id="pay-amount" placeholder="e.g. 1999" required min="1">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="pay-mode">Payment Method</label>
+            <select id="pay-mode">
+              <option value="UPI">UPI / GPay / PhonePe</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Credit/Debit Card</option>
+              <option value="NetBanking">Net Banking</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="pay-extend-months">Extend Duration (Months)</label>
+            <select id="pay-extend-months">
+              <option value="1">1 Month</option>
+              <option value="3">3 Months</option>
+              <option value="6">6 Months</option>
+              <option value="12">12 Months</option>
+              <option value="0">0 (Payment Only)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Record Payment & Update Member</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Receipt Modal -->
+  <div id="modal-receipt" class="modal-backdrop hidden">
+    <div class="modal-box glass">
+      <button type="button" class="modal-close">&times;</button>
+      <div id="receipt-printable" class="receipt-card">
+        <div class="receipt-header">
+          <h3>💪 FitZone Gym</h3>
+          <p>Payment Receipt</p>
+        </div>
+        <div class="receipt-body" id="receipt-details">
+          <!-- Dynamically populated -->
+        </div>
+        <div class="receipt-footer">
+          <p>Thank you for training with FitZone Gym!</p>
+          <button type="button" onclick="window.print()" class="btn btn-sm btn-outline" style="margin-top:0.75rem;">🖨️ Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Trainer Modal -->
+  <div id="modal-trainer" class="modal-backdrop hidden">
+    <div class="modal-box glass">
+      <button type="button" class="modal-close">&times;</button>
+      <h3>👨‍🏫 Add New Trainer</h3>
+      <form id="form-add-trainer" style="margin-top: 1rem;">
+        <div class="form-row">
+          <label for="trainer-name">Trainer Name *</label>
+          <input type="text" id="trainer-name" required placeholder="Full name">
+        </div>
+        <div class="form-row">
+          <label for="trainer-role">Specialization / Role *</label>
+          <input type="text" id="trainer-role" required placeholder="e.g. Strength & Conditioning Coach">
+        </div>
+        <div class="form-row">
+          <label for="trainer-phone">Phone Number</label>
+          <input type="tel" id="trainer-phone" placeholder="10-digit mobile">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Add Trainer</button>
+      </form>
+    </div>
+  </div>
+
   <footer class="demo-footer">
     <div class="container">
-      <p>© 2026 FitZone Gym Demo · Built by <a href="/">MBD Solutions</a></p>
+      <p>© 2026 FitZone Pro Gym Demo · Built by <a href="/">MBD Solutions</a></p>
     </div>
   </footer>
 
   <div class="demo-floats">
-    <a href="#" id="float-wa" class="demo-float demo-float-wa" aria-label="WhatsApp">
+    <a href="https://wa.me/916263478403?text=Hello%20FitZone%20Gym%2C%20I%20want%20to%20join!" id="float-wa" class="demo-float demo-float-wa" aria-label="WhatsApp" target="_blank" rel="noopener">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
   </div>

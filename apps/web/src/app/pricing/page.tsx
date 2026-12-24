@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = createPageMetadata({
   title: "Pricing",
   description:
-    "Clear software development packages for startups and growing businesses from Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions). Custom quotes available.",
+    "Clear software development packages for startups and growing businesses from MBD Solutions. Custom quotes available.",
   path: "/pricing",
 });
 

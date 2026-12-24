@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/section";
@@ -10,7 +10,7 @@ import { getList } from "@/lib/api";
 export const metadata: Metadata = createPageMetadata({
   title: "Internship",
   description:
-    "Internship programs in software development, web, mobile and AI at Mon Bai Dhakad Solutions Pvt. Ltd. (MBD Solutions).",
+    "Internship programs in software development, web, mobile and AI at MBD Solutions.",
   path: "/internship",
 });
 

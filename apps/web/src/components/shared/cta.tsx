@@ -12,7 +12,7 @@ export function CTABand({
   return (
     <section className="py-16 md:py-20">
       <div className="mx-auto max-w-container px-5 md:px-8">
-        <div className="rounded-3xl border border-border bg-primary px-8 py-12 text-primary-foreground shadow-elevated md:px-14 md:py-16">
+        <div className="rounded-3xl border border-border bg-primary dark:bg-surface px-8 py-12 text-primary-foreground shadow-elevated md:px-14 md:py-16">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-heading font-semibold tracking-tight text-primary-foreground">
               {title}

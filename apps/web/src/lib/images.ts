@@ -51,6 +51,12 @@ const SERVICE_IMAGES: Record<string, string> = {
 };
 
 const PROJECT_IMAGES: Record<string, string> = {
+  "sk-software-solution": "/assets/images/portfolio/sk-software-solution.svg",
+  eazyhands: "/assets/images/portfolio/eazyhands.svg",
+  ismart9ja: "/assets/images/portfolio/ismart9ja.svg",
+  "ocean-plastic": "/assets/images/portfolio/ocean-plastic.svg",
+  "organic-chakki": "/assets/images/portfolio/organic-chakki.svg",
+  xtrade: "/assets/images/portfolio/xtrade.svg",
   "doctorcare-pro-platform": unsplash("1576091160399-112ba8d25d1d"),
   "fitzone-gym-management": unsplash("1534438327276-14e5300c3a48"),
   "foodhub-restaurant-platform": unsplash("1517248135467-4c7edcad34c4"),
