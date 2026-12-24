@@ -1,21 +1,24 @@
 import { PrismaClient } from "@prisma/client";
 
-const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
 
 const getDatabaseUrl = () => {
-  const url = process.env.DATABASE_URL;
-  // Use explicit LOCAL_DATABASE_URL if specified, or fallback to local postgres if remote Neon URL is unreachable
+  if (process.env.DATABASE_URL) {
+    return process.env.DATABASE_URL;
+  }
   if (process.env.LOCAL_DATABASE_URL) {
     return process.env.LOCAL_DATABASE_URL;
   }
-  if (!url || url.includes("neon.tech")) {
+  if (process.env.NODE_ENV === "development") {
     return "postgresql://postgres:postgres@localhost:5432/mbd_solutions";
   }
-  return url;
+  throw new Error("DATABASE_URL environment variable is not set");
 };
 
 export const prisma =
-  globalForPrisma.prisma ||
+  globalForPrisma.prisma ??
   new PrismaClient({
     datasources: {
       db: {
@@ -25,4 +28,6 @@ export const prisma =
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}
