@@ -8,7 +8,7 @@ import { ContentImage } from "@/components/shared/content-image";
 import { Button } from "@/components/ui/button";
 import { resolveProjectDemoUrl } from "@/lib/demos";
 import { getProjectImage } from "@/lib/images";
-import { FALLBACK_PROJECTS } from "@/lib/crud";
+import { FALLBACK_PROJECTS } from "@/lib/fallback-projects";
 
 type Project = {
   id: string;

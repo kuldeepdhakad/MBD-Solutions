@@ -14,6 +14,9 @@ const getDatabaseUrl = () => {
   if (process.env.NODE_ENV === "development") {
     return "postgresql://postgres:postgres@localhost:5432/mbd_solutions";
   }
+  if (typeof window !== "undefined") {
+    return "postgresql://placeholder:placeholder@localhost:5432/placeholder";
+  }
   throw new Error("DATABASE_URL environment variable is not set");
 };
 
